@@ -3,13 +3,13 @@ from dataclasses import dataclass
 from random import Random
 
 from .geometry import Bounds, Site
-from .phantoms import SITES
+from .phantoms import MASK, SITES
 from .surfaces import SHIFTS, triangle
 
 FAMILIES = ("ridge", "saddle")
 CASES = 64
 CONDITIONS = ("null", "motion", "weak", "strong", "faint", "point", "patch", "mimic")
-DEPTH = {"weak": .25, "strong": .50, "faint": .125, "point": .25}
+DEPTH = {"intermediate": .1875, "weak": .25, "strong": .50, "faint": .125, "point": .25}
 
 
 @dataclass(frozen=True)
@@ -39,14 +39,15 @@ class Challenge:
             visit[x, y] = Bounds((x, y, bottom + di), (x, y, top + do))
         return visit
 
-    def intervention(self, condition):
-        if condition not in CONDITIONS:
+    def intervention(self, condition, shift=0):
+        if condition not in (*CONDITIONS, "intermediate"):
             raise ValueError("Unknown intervention")
         cx, cy = self.centre
+        cx -= shift
         if condition == "null":
             return frozenset()
         if condition == "point":
-            return frozenset([self.centre])
+            return frozenset([(cx, cy)]) if (cx, cy) in MASK else frozenset()
         if condition == "patch":
             return frozenset((x, y) for x, y in SITES if max(abs(x-cx), abs(y-cy)) <= 1)
         return frozenset((x, y) for x, y in SITES if (x-cx)**2 + (y-cy)**2 <= 4)
@@ -55,15 +56,15 @@ class Challenge:
         return self.intervention(condition) if condition in DEPTH else frozenset()
 
     def followup(self, condition, shift):
-        if shift not in SHIFTS:
+        if shift not in (*SHIFTS, .5):
             raise ValueError("Unknown residual shift")
-        region = self.intervention(condition)
+        region = self.intervention(condition, shift)
         visit = {}
         for x, y in SITES:
             src = (x + shift, y)
             bottom, top = self.background(*src)
             _, _, di, do = self.errors[x, y]
-            if src in region:
+            if (x, y) in region:
                 if condition in DEPTH:
                     top -= DEPTH[condition]
                 elif condition == "motion":
@@ -75,10 +76,11 @@ class Challenge:
         return visit
 
 
-def challenge(family, index):
+def challenge(family, index, *, followup=False):
     if not 0 <= index < CASES:
         raise ValueError("Unknown challenge index")
-    rng = Random(94000 + 1000 * FAMILIES.index(family) + index)
+    seed = 194000 if followup else 94000
+    rng = Random(seed + 1000 * FAMILIES.index(family) + index)
 
     def draw(n):
         return int(n * rng.random())

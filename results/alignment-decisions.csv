@@ -1,0 +1,7 @@
+family,shift,min_exact,weak_hits,strong_hits,null_alarms,motion_alarms,weak_dice,fixed_weak_dice,fixed_null_alarms,passed,failed
+ridge,0,64,64,64,0,0,0.841180448,0.841180448,0,1,
+ridge,-1,64,64,64,0,0,0.838054421,0.638529371,0,1,
+ridge,1,64,64,64,0,0,0.840069009,0.626220999,0,1,
+saddle,0,64,64,64,0,0,0.839191900,0.839191900,0,1,
+saddle,-1,64,64,64,0,0,0.838904119,0.613175169,8,1,
+saddle,1,64,64,64,0,0,0.842760760,0.613995529,5,1,

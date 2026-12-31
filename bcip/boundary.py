@@ -12,26 +12,36 @@ NEIGHBOURS = {s: tuple((s[0]+i, s[1]+j) for i in (-1, 0, 1) for j in (-1, 0, 1))
               for s in CENTRES}
 
 
+def validate(visit: dict[Site, Bounds]):
+    if visit.keys() != MASK:
+        raise ValueError("Both visits must cover the reference lattice")
+    for site, (inner, top) in visit.items():
+        if (inner[:2] != site or top[:2] != site or
+                not isfinite(inner[2]) or not isfinite(top[2]) or inner[2] >= top[2]):
+            raise ValueError("Expected finite, ordered, vertical endpoints on the grid")
+
+
 def displacements(before: dict[Site, Bounds], after: dict[Site, Bounds]):
     """Return signed outer displacement and displacement relative to the inner end."""
-    if before.keys() != MASK or after.keys() != MASK:
-        raise ValueError("Both visits must cover the reference lattice")
+    validate(before)
+    validate(after)
     outer, loss = {}, {}
     for site in SITES:
         a, b = before[site], after[site]
-        for inner, top in (a, b):
-            if (inner[:2] != site or top[:2] != site or
-                    not isfinite(inner[2]) or not isfinite(top[2]) or inner[2] >= top[2]):
-                raise ValueError("Expected finite, ordered, vertical endpoints on the grid")
         outer[site] = a.outer[2] - b.outer[2]
         loss[site] = outer[site] - (a.inner[2] - b.inner[2])
     return outer, loss
 
 
-def majority(votes):
+def majority(votes, patches=NEIGHBOURS):
     """Thresholding a 3x3 median is equivalent to counting five strict exceedances."""
-    return frozenset(s for s, patch in NEIGHBOURS.items()
+    return frozenset(s for s, patch in patches.items()
                      if sum(map(votes.__contains__, patch)) >= 5)
+
+
+def average(loss, patches=NEIGHBOURS):
+    return frozenset(s for s, patch in patches.items()
+                     if sum(map(loss.__getitem__, patch)) > 9 * TOLERANCE)
 
 
 def supports(before, after):
@@ -43,8 +53,7 @@ def supports(before, after):
         "outer": majority({s for s in SITES if outer[s] > TOLERANCE}),
         "raw": frozenset(s for s in CENTRES if s in votes),
         "high": frozenset(s for s in CENTRES if loss[s] >= .50),
-        "mean": frozenset(s for s, patch in NEIGHBOURS.items()
-                          if sum(map(loss.__getitem__, patch)) > 9 * TOLERANCE),
+        "mean": average(loss),
         "paired": majority(votes),
     }
 
@@ -54,7 +63,11 @@ def counts(active):
     return bytes(sum(map(active.__contains__, block)) for block in BLOCKS)
 
 
-def predict(before, after):
+def readout(masks):
     """Localize using only tile counts. Preserve dense support for a separate Dice audit."""
     return {name: (active, locate(tuple(counts(active))))
-            for name, active in supports(before, after).items()}
+            for name, active in masks.items()}
+
+
+def predict(before, after):
+    return readout(supports(before, after))

@@ -97,12 +97,13 @@ def artifacts():
     from .sensitivity import artifacts as followup
     from .recurrence import artifacts as spatial
     from .robustness import artifacts as boundary
+    from .alignment_study import artifacts as aligned
     rows, targets, symmetric = run()
     summary = list(summarize(rows))
     return {"controls.csv": csv_text(list(controls())), "targets.csv": csv_text(targets),
             "phantoms.csv": csv_text(rows), "symmetry.csv": csv_text(symmetric),
             "summary.csv": csv_text(summary), "table.tex": tex(summary, symmetric),
-            "localization.svg": figure(summary), **followup(), **spatial(), **boundary()}
+            "localization.svg": figure(summary), **followup(), **spatial(), **boundary(), **aligned()}
 
 
 def main():

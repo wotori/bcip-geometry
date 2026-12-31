@@ -17,6 +17,10 @@ Entries follow research decisions. For each iteration keep the question, protoco
 
 - Locked a [separate alignment protocol](docs/alignment-protocol.md) with fresh random draws. Estimate an integer horizontal offset from inner endpoints. Compare the same majority rule with and without that estimate and with aligned averaging. Add a half-step and an intermediate loss.
 
+- **Outcome of [the follow-up](https://github.com/wotori/bcip-geometry/commit/dbb5672).** All six [integer shift cells](results/alignment-decisions.csv) passed. Among 128 new base examples at three offsets, both fixed and aligned majority localized 384/384 weak discs. Null alarms fell from 13 to 0. Across the two nonzero shifts mean weak Dice increased from 0.623 to 0.840.
+- **Trade-off.** At 0.1875 mm aligned majority localized 376/384. At 0.125 mm it localized 139/384 against 234/384 for aligned averaging, which raised 7 null alarms. The 3 × 3 bias triggered both aligned rules in every integer trial. Retain both comparators and test coherent errors next.
+- [Trial scores](results/alignment.csv) · [All offsets and conditions](results/alignment-summary.csv)
+
 ## 0.3 · 2026-12-31 · Spatial recurrence
 
 - Restored the question behind the 2024 thesis. Could the spatial arrangement of intersections recur across individuals beyond what is expected from amount of change alone? The clinical hypothesis remains open. See [the rationale](docs/recurrence.md).
