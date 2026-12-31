@@ -13,6 +13,10 @@ Entries follow research decisions. For each iteration keep the question, protoco
 - **Decision.** Four of six [cells passed](results/decisions.csv). The shifted saddle failed twice. It yielded 6 and 4 alarms per 64 nulls, repeated under common motion, and weak Dice was 0.585 for the negative shift. All ten null alarms were small, with one to three active centres. The original decision stands.
 - [Trial scores](results/robustness.csv) · [All arms](results/boundary-summary.csv) · [Exact identities](results/identities.csv) · [0.2 replay](results/replay.csv)
 
+### Follow-up on the two failures
+
+- Locked a [separate alignment protocol](docs/alignment-protocol.md) with fresh random draws. Estimate an integer horizontal offset from inner endpoints. Compare the same majority rule with and without that estimate and with aligned averaging. Add a half-step and an intermediate loss.
+
 ## 0.3 · 2026-12-31 · Spatial recurrence
 
 - Restored the question behind the 2024 thesis. Could the spatial arrangement of intersections recur across individuals beyond what is expected from amount of change alone? The clinical hypothesis remains open. See [the rationale](docs/recurrence.md).
