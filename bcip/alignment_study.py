@@ -64,7 +64,10 @@ def decisions(groups):
 
 
 def artifacts():
+    from .boundary_report import figure, followup_tables
     rows = list(run())
     groups = list(summary(rows))
-    return {"alignment.csv": csv_text(rows), "alignment-summary.csv": csv_text(groups),
-            "alignment-decisions.csv": csv_text(list(decisions(groups)))}
+    gates = list(decisions(groups))
+    return {"alignment.tex": followup_tables(groups, gates), "alignment.svg": figure(groups),
+            "alignment.csv": csv_text(rows), "alignment-summary.csv": csv_text(groups),
+            "alignment-decisions.csv": csv_text(gates)}

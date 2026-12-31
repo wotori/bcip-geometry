@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="624" viewBox="0 0 1120 624" role="img" aria-labelledby="title description">
+<title id="title">Localizing small losses under boundary errors</title>
+<desc id="description">Comparison of majority before and after alignment with aligned averaging. Each bar gives a count on the same scale. Systematic bias on a square patch defeats both aligned rules.</desc>
+<rect width="1120" height="624" fill="#F7FAFC"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="40" fill="#123048" font-size="29" font-weight="bold">Can a weak change survive boundary errors?</text>
+<text x="36" y="72" fill="#435E71" font-size="18" font-weight="normal">Paired synthetic surfaces   /   128 examples at three offsets   /   384 trials per condition</text>
+<rect x="36" y="98" width="26.00" height="12" rx="2" fill="#607488"/>
+<text x="72" y="110" fill="#123048" font-size="18" font-weight="bold">Fixed majority</text>
+<rect x="290" y="98" width="26.00" height="12" rx="2" fill="#007267"/>
+<text x="326" y="110" fill="#123048" font-size="18" font-weight="bold">Aligned majority</text>
+<rect x="565" y="98" width="26.00" height="12" rx="2" fill="#B65230"/>
+<text x="601" y="110" fill="#123048" font-size="18" font-weight="bold">Aligned mean</text>
+<text x="36" y="157" fill="#123048" font-size="21" font-weight="bold">Locations within 3 mm   /   higher is better</text>
+<text x="36" y="191" fill="#435E71" font-size="17" font-weight="bold">0.25 mm</text>
+<rect x="36" y="202" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="202" width="415.00" height="12" rx="2" fill="#607488"/>
+<text x="467" y="214" fill="#607488" font-size="17" font-weight="bold">384</text>
+<rect x="36" y="224" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="224" width="415.00" height="12" rx="2" fill="#007267"/>
+<text x="467" y="236" fill="#007267" font-size="17" font-weight="bold">384</text>
+<rect x="36" y="246" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="246" width="415.00" height="12" rx="2" fill="#B65230"/>
+<text x="467" y="258" fill="#B65230" font-size="17" font-weight="bold">384</text>
+<text x="36" y="307" fill="#435E71" font-size="17" font-weight="bold">0.1875 mm</text>
+<rect x="36" y="318" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="318" width="387.98" height="12" rx="2" fill="#607488"/>
+<text x="467" y="330" fill="#607488" font-size="17" font-weight="bold">359</text>
+<rect x="36" y="340" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="340" width="406.35" height="12" rx="2" fill="#007267"/>
+<text x="467" y="352" fill="#007267" font-size="17" font-weight="bold">376</text>
+<rect x="36" y="362" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="362" width="408.52" height="12" rx="2" fill="#B65230"/>
+<text x="467" y="374" fill="#B65230" font-size="17" font-weight="bold">378</text>
+<text x="36" y="423" fill="#435E71" font-size="17" font-weight="bold">0.125 mm</text>
+<rect x="36" y="434" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="434" width="176.16" height="12" rx="2" fill="#607488"/>
+<text x="467" y="446" fill="#607488" font-size="17" font-weight="bold">163</text>
+<rect x="36" y="456" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="456" width="150.22" height="12" rx="2" fill="#007267"/>
+<text x="467" y="468" fill="#007267" font-size="17" font-weight="bold">139</text>
+<rect x="36" y="478" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="36" y="478" width="252.89" height="12" rx="2" fill="#B65230"/>
+<text x="467" y="490" fill="#B65230" font-size="17" font-weight="bold">234</text>
+<text x="586" y="157" fill="#123048" font-size="21" font-weight="bold">False alarms   /   lower is better</text>
+<text x="586" y="191" fill="#435E71" font-size="17" font-weight="bold">Noise only</text>
+<rect x="586" y="202" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="202" width="14.05" height="12" rx="2" fill="#607488"/>
+<text x="1017" y="214" fill="#607488" font-size="17" font-weight="bold">13</text>
+<rect x="586" y="224" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="224" width="0.00" height="12" rx="2" fill="#007267"/>
+<text x="1017" y="236" fill="#007267" font-size="17" font-weight="bold">0</text>
+<rect x="586" y="246" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="246" width="7.57" height="12" rx="2" fill="#B65230"/>
+<text x="1017" y="258" fill="#B65230" font-size="17" font-weight="bold">7</text>
+<text x="586" y="307" fill="#435E71" font-size="17" font-weight="bold">Common motion</text>
+<rect x="586" y="318" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="318" width="14.05" height="12" rx="2" fill="#607488"/>
+<text x="1017" y="330" fill="#607488" font-size="17" font-weight="bold">13</text>
+<rect x="586" y="340" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="340" width="0.00" height="12" rx="2" fill="#007267"/>
+<text x="1017" y="352" fill="#007267" font-size="17" font-weight="bold">0</text>
+<rect x="586" y="362" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="362" width="7.57" height="12" rx="2" fill="#B65230"/>
+<text x="1017" y="374" fill="#B65230" font-size="17" font-weight="bold">7</text>
+<text x="586" y="423" fill="#435E71" font-size="17" font-weight="bold">Biased 3 × 3 patch</text>
+<rect x="586" y="434" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="434" width="413.92" height="12" rx="2" fill="#607488"/>
+<text x="1017" y="446" fill="#607488" font-size="17" font-weight="bold">383</text>
+<rect x="586" y="456" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="456" width="415.00" height="12" rx="2" fill="#007267"/>
+<text x="1017" y="468" fill="#007267" font-size="17" font-weight="bold">384</text>
+<rect x="586" y="478" width="415.00" height="12" rx="2" fill="#E4ECF0"/>
+<rect x="586" y="478" width="415.00" height="12" rx="2" fill="#B65230"/>
+<text x="1017" y="490" fill="#B65230" font-size="17" font-weight="bold">384</text>
+<path d="M36 522H1083" stroke="#C1D3D9"/>
+<text x="36" y="553" fill="#123048" font-size="18" font-weight="normal">At the 0.125 mm threshold, aligned averaging recovers more locations and triggers more noise alarms.</text>
+<text x="36" y="584" fill="#435E71" font-size="17" font-weight="normal">A coherent outer-boundary error can look exactly like a true loss. These are geometry tests on simulated data.</text>
+</g>
+</svg>

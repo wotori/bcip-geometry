@@ -1,9 +1,11 @@
 """Registration never sees the true offset or the outer signal."""
 import unittest
+from xml.etree import ElementTree
 
 from bcip.alignment import COMMON, PATCHES, differences, estimate_offset, predict
 from bcip.alignment_study import PRIMARY, decisions, summary
 from bcip.boundary import supports
+from bcip.boundary_report import figure, total
 from bcip.challenges import FAMILIES, challenge
 from bcip.geometry import Bounds
 from bcip.phantoms import MASK, SITES
@@ -64,6 +66,27 @@ class AlignmentChecks(unittest.TestCase):
             self.assertEqual(a[x, y].outer[2] - b[x, y].outer[2], .25 if on_disc else 0)
             self.assertEqual(a[x, y].outer[2],
                              scene.background(x+.5, y)[1] + scene.errors[x, y][3])
+
+    def test_zero_noise_faint_disc_is_at_the_strict_cutoff(self):
+        a = ramp(0)
+        for depth in (.125, .1875, .25):
+            b = {s: Bounds(a[s].inner, (*s, 50. - depth if
+                         (s[0]-15)**2+(s[1]-15)**2 <= 4 else 50.)) for s in SITES}
+            _, result = predict(a, b)
+            for active, _ in result.values():
+                self.assertEqual(bool(active), depth > .125)
+
+    def test_plot_excludes_half_step_and_rejects_missing_cells(self):
+        groups = [dict(family=f, shift=s, arm=a, condition=c, n=64,
+                       hits=5 if s == .5 else 1, false_alarms=2)
+                  for f in FAMILIES for s in (*SHIFTS, .5)
+                  for a in ("aligned", "average", "fixed")
+                  for c in ("weak", "faint", "intermediate", "null", "motion", "patch")]
+        self.assertEqual(total(groups, "aligned", "weak"), 6)
+        self.assertEqual(total(groups, "average", "motion"), 12)
+        self.assertEqual(ElementTree.fromstring(figure(groups)).attrib["role"], "img")
+        with self.assertRaises(ValueError):
+            figure(groups[1:])
 
     def test_no_exact_fractional_credit(self):
         rows = [dict(family="ridge", shift=.5, condition="null", arm="aligned",

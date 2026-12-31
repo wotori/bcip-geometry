@@ -4,6 +4,20 @@
 
 [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Changelog](CHANGELOG.md) · [Hypothesis](docs/recurrence.md) · [Roadmap](ROADMAP.md)
 
+## 0.4 · Can we keep a weak change and reject boundary errors?
+
+Measure the separation of both boundaries at each visit. Count a local change when at least five of nine neighbouring columns lose more than 0.125 mm. This directed version of BCIP is equivalent to thresholding a median of width differences. It needs both measured surfaces. The old unsigned point stream alone cannot recover the sign.
+
+**First attempt.** We found all 384 simulated 0.25 mm discs within 3 mm in the plane, yet [two of six conditions failed](results/decisions.csv). A lateral shift raised false alarms on the steeper width field. We kept that result and specified [a second experiment](docs/alignment-protocol.md) using fresh examples.
+
+![Boundary errors and location hits by method on fresh examples](results/alignment.svg)
+
+**Follow-up.** Estimating the horizontal offset from the inner surface lowered false alarms on noisy controls from 13 to 0 in 384 trials. For shifted 0.25 mm losses, mean Dice of the predicted region increased from 0.623 to 0.840. Each of 128 synthetic examples was tested at three offsets. These are repeated measurements.
+
+**Limit.** At 0.125 mm, aligned averaging found more locations and raised more false alarms. A coherent 3 × 3 error passed both aligned rules in every integer trial. A bias identical to thinning cannot be identified from the same boundary measurements.
+
+[How the rule works](docs/robustness.md) · [Initial design](docs/robustness-protocol.md) · [Six-arm results](results/boundary-summary.csv) · [Follow-up decisions](results/alignment-decisions.csv) · [Case data](results/alignment.csv)
+
 ## 0.3 · Where a change occurs and what caused it
 
 ![Mean maps in the synthetic recurrence experiment](results/recurrence.svg)
@@ -42,7 +56,7 @@ make check
 make paper
 ~~~
 
-Without Make, run the tests and compare the deterministic artifacts from both experiments directly.
+Without Make, run the tests and compare the deterministic artifacts from all experiments directly.
 
 ~~~sh
 python3 -m unittest discover -s tests -v
@@ -50,7 +64,7 @@ python3 -m bcip.experiment --check
 ~~~
 
 - **make check** runs tests, recomputes evidence in memory and fails on a missing or altered file.
-- **make results** rebuilds the CSVs, SVG and LaTeX table definitions. Commit intentional changes together with their protocol revision.
+- **make results** rebuilds the CSVs, SVGs and LaTeX table definitions. Commit intentional changes together with their protocol revision.
 - **make paper** regenerates the evidence, then compiles [the PDF](paper/main.pdf). The build uses a fixed date for repeatability.
 - **make storage** prints the exploratory lossless comparison. See [the reference output](results/storage-reference.csv) for the zlib version.
 - **make profile** writes machine-dependent timing and memory readings to build/profile.csv. It excludes measurement and simulates one clean case. Timing is the median of 15 encode-and-decode runs after warmup. Peak Python allocations are measured separately with tracemalloc.

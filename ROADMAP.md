@@ -14,15 +14,17 @@ The status below tracks evidence in this repository. A successful software check
 - [x] Generate paper tables and the repository figure from deterministic predictions.
 - [x] Revisit the original overlap-only hypothesis with a [matched placement experiment](docs/recurrence-protocol.md). Test shifts, mask and baseline controls, and coherent displacement. The robustness criteria failed.
 - [x] Compare raw record sizes with [lossless compression](docs/reading-results.md) on the first two synthetic studies.
+- [x] Test [both boundaries with local voting](docs/robustness-protocol.md) against unsigned overlap, unfiltered width, a high cutoff and local averaging. Two shifted cells failed.
+- [x] [Estimate horizontal shifts](docs/alignment-protocol.md) on new draws. All six integer cells passed. Coherent error and very faint loss remain unresolved. See [decision and limits](docs/robustness.md).
 
-## Next decision after 0.3
+## Next decision after 0.4
 
-Test a boundary-aware alternative against the simple paired-width comparator. Preserve the existing failure cases and define a new held-out split before tuning. A convincing next result would recover the location under imperfect alignment **and** reject common motion of both boundaries without erasing weak signals. PointNet can only learn differences present in its inputs. Keep the clinical hypothesis separate from these geometry experiments.
+The estimated offset improved spatial agreement and reduced false alarms at 0.25 mm. On the faintest discs, averaging localized more changes while raising more alarms. Compare both rules at matched false-alarm rates before choosing a preferred measurement. Keep the 0.4 protocols intact. A model seeing the same biased endpoints cannot resolve the exact mimic case. Test which independent observation could disambiguate it.
 
 ## Open scientific questions
 
-1. **Robust localization.** Propose another rule before seeing new cases. Compare with simple averaging, global selection and a dense reference. Require absolute weak-signal recovery and low false alarms in addition to relative improvements. Keep separate cases for each error model.
-2. **Spatial validity.** Hold out surface families before tuning. Test curved normals, subvoxel shifts, coherent boundary errors and multiple defects. Score support overlap and extent in addition to centre location. A known inverse transform test cannot establish registration accuracy.
+1. **Detection at fixed error rates.** Vary depth, extent and spatial correlation of errors independently. Choose thresholds using development cases only. Compare full sensitivity curves on untouched families and include uncertainty estimates grouped by base example.
+2. **Spatial validity.** Test local deformations, variable normals and sampling, fractional offsets in both axes, low-texture regions and multiple defects. Require alignment checks, support overlap and extent in addition to centre location. Simulate independent repeat measurements to evaluate sensitivity to coherent bias.
 3. **Anatomical validation.** Resolve or exclude unverified [atlas inputs](docs/atlas-audit.md). Check the two left frontal parcels separately on individual surfaces. Establish repeatability on permitted, quality-controlled structural scan pairs. Record permission, scanner, processing versions and failures outside this repository.
 4. **Manuscript.** Expand the [literature comparison](docs/related-work.md), seek independent replication, verify authorship and reuse permissions, and select a venue. If thresholds fail, report the failure.
 5. **Clinical research, separate protocol.** A prediction study would require a defined future outcome, participant-level separation, calibration and independent validation. No such claim follows from the present work.

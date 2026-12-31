@@ -102,10 +102,12 @@ def decisions(summary):
 
 
 def artifacts():
+    from .boundary_report import first_table
     rows, checks = run()
     old = list(replay())
     summary = list(summarize(rows + old))
     gates = list(decisions(summary))
-    return {"robustness.csv": csv_text(rows), "replay.csv": csv_text(old),
+    return {"boundary.tex": first_table(summary),
+            "robustness.csv": csv_text(rows), "replay.csv": csv_text(old),
             "identities.csv": csv_text(checks), "boundary-summary.csv": csv_text(summary),
             "decisions.csv": csv_text(gates)}
