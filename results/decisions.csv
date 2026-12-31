@@ -1,0 +1,7 @@
+family,shift,weak_hits,strong_hits,null_alarms,motion_alarms,weak_dice,high_weak_hits,raw_null_alarms,passed,failed
+ridge,0,64,64,0,0,0.837318268,18,64,1,
+ridge,-1,64,64,0,0,0.633184800,15,64,1,
+ridge,1,64,64,0,0,0.637627268,14,64,1,
+saddle,0,64,64,0,0,0.837673072,11,64,1,
+saddle,-1,64,64,6,6,0.584680857,10,64,0,null motion dice
+saddle,1,64,64,4,4,0.606761801,13,64,0,null motion

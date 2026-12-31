@@ -7,6 +7,12 @@ Entries follow research decisions. For each iteration keep the question, protoco
 - **Question.** Can we keep a weak local change while suppressing isolated boundary errors and motion of both surfaces? The [protocol](docs/robustness-protocol.md) fixes the rule, comparators, two new geometries, stress cases and decision before evaluation.
 - **Design.** Keep the spatial locations of directed mismatches after aligning inner endpoints within each column. Compare local majority with simple averaging, higher thresholds and outer-only rules. Include a systematic measurement bias indistinguishable from thinning.
 
+### Outcome of [the first boundary protocol](https://github.com/wotori/bcip-geometry/commit/7318909)
+
+- Paired majority localized 384/384 weak discs across repeated shifts. Raw width flagged 384/384 nulls, mean 110/384 and paired majority 10/384. At 0.125 mm the mean localized 207/384 against 167/384 for majority. Neither reliably suppressed coherent bias.
+- **Decision.** Four of six [cells passed](results/decisions.csv). The shifted saddle failed twice. It yielded 6 and 4 alarms per 64 nulls, repeated under common motion, and weak Dice was 0.585 for the negative shift. All ten null alarms were small, with one to three active centres. The original decision stands.
+- [Trial scores](results/robustness.csv) · [All arms](results/boundary-summary.csv) · [Exact identities](results/identities.csv) · [0.2 replay](results/replay.csv)
+
 ## 0.3 · 2026-12-31 · Spatial recurrence
 
 - Restored the question behind the 2024 thesis. Could the spatial arrangement of intersections recur across individuals beyond what is expected from amount of change alone? The clinical hypothesis remains open. See [the rationale](docs/recurrence.md).
