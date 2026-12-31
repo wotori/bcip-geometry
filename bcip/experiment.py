@@ -95,12 +95,13 @@ def profile():
 def artifacts():
     from .report import figure, tex
     from .sensitivity import artifacts as followup
+    from .recurrence import artifacts as spatial
     rows, targets, symmetric = run()
     summary = list(summarize(rows))
     return {"controls.csv": csv_text(list(controls())), "targets.csv": csv_text(targets),
             "phantoms.csv": csv_text(rows), "symmetry.csv": csv_text(symmetric),
             "summary.csv": csv_text(summary), "table.tex": tex(summary, symmetric),
-            "localization.svg": figure(summary), **followup()}
+            "localization.svg": figure(summary), **followup(), **spatial()}
 
 
 def main():
@@ -128,7 +129,7 @@ def main():
             path.write_bytes(data)
     if stale:
         raise SystemExit("Missing or stale evidence: " + ", ".join(stale))
-    print("Verified" if args.check else "Generated", "both experiments in results/")
+    print("Verified" if args.check else "Generated", "experiments in results/")
 
 
 if __name__ == "__main__":

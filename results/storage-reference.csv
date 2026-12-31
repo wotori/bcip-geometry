@@ -1,0 +1,5 @@
+zlib,level,experiment,method,trials,raw_bytes,lossless_min,lossless_median,lossless_max
+1.2.12,6,pilot,full,180,20488,237,254.0,283
+1.2.12,6,pilot,directed,180,1288,107,127.0,179
+1.2.12,6,follow_up,full,384,20488,390,409.0,422
+1.2.12,6,follow_up,directed,384,1288,164,187.0,206

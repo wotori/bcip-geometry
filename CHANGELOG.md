@@ -9,6 +9,14 @@ Entries follow research decisions. For each iteration keep the question, protoco
 - **Exploratory observations before this protocol.** All 36 clean pilot positions gave different unordered sets of 64 centroid pairs in x and y. This is a uniqueness count on one grid. There was no held-out decoding. Byte shuffling plus lossless compression also reduced raw storage of the full pilot field. Raw record counts alone cannot establish a storage advantage against compressed alternatives.
 - Locked a [new synthetic protocol](docs/recurrence-protocol.md) before generating its evaluation cases. The new comparison uses no patients and trains no clinical classifier.
 
+### Outcome of [the locked design](https://github.com/wotori/bcip-geometry/commit/ed5917b)
+
+- On aligned surfaces, C64 scored the recurrent case higher in 62/64 folds pairs and 59/64 bowl pairs. All other pairs had coincident placements and tied. It localized 128/128 sites per family within 3 mm in the plane. The common baseline height cancels from the matching rule. This is a positive control for an imposed pattern.
+- A residual shift of −1 or +1 mm reduced C64 hits to 51 and 35 on folds and to 1 and 1 on bowl (each out of 128). All four shifted settings failed the localization criterion. Neither the mask nor the single baseline visit ranked paired examples above chance.
+- Moving both boundaries together produced exactly the same outer intersection stream as thinning in all 128 controls. C64 flagged 117 of those 128 controls, versus 1 for the paired-width comparator. These flags indicate resemblance to a recurrent pattern, not a medical event.
+- **Decision.** The aligned test passed. The robustness criteria failed. Keep the spatial question and require boundary-specific information and alignment checks before interpreting an overlap as thinning.
+- [Trial scores](results/recurrence.csv) · [Summary](results/recurrence_summary.csv) · [Coherent control](results/displacement.csv) · [Pilot uniqueness](results/uniqueness.csv) · [Exploratory storage](results/storage-reference.csv)
+
 ## 0.2 · 2026-12-31 · Decoder threshold
 
 [Design](https://github.com/wotori/bcip-geometry/commit/a346aae) · [Code and data](https://github.com/wotori/bcip-geometry/commit/95e0582) · [Draft](https://github.com/wotori/bcip-geometry/blob/af06346/paper/main.pdf)

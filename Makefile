@@ -1,7 +1,7 @@
 PYTHON ?= python3
 TECTONIC ?= tectonic
 
-.PHONY: all test results check paper profile
+.PHONY: all test results check paper profile storage
 
 all: paper
 
@@ -20,3 +20,6 @@ paper: results
 
 profile:
 	$(PYTHON) -m bcip.experiment --profile
+
+storage:
+	@$(PYTHON) -m bcip.storage
