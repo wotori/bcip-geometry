@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="398" viewBox="0 0 990 398" role="img" aria-labelledby="title description">
+<title id="title">Localization at 64 records per method</title>
+<desc id="description">Clean hits, corrupted hits and false alarms on corrupted null cases for each method. Each count is out of 36.</desc>
+<rect width="990" height="398" fill="#f7f9fa"/>
+<g font-family="system-ui, sans-serif" fill="#17344a">
+<text x="26" y="40" font-weight="700" font-size="24">Can the compressed data locate a small loss?</text>
+<text x="26" y="69" font-weight="400" font-size="16">64 records per method  /  1,288 bytes  /  36 synthetic cases per condition</text>
+<text x="181" y="112" font-weight="650" font-size="17">Clean hits</text>
+<text x="26" y="149" font-weight="550" font-size="16">Regular</text>
+<rect x="181" y="136" width="180" height="15" fill="#e0e7eb"/>
+<rect x="181" y="136" width="145.0" height="15" fill="#116e72"/>
+<text x="372" y="149" font-weight="650" font-size="16">29</text>
+<text x="26" y="192" font-weight="550" font-size="16">Random</text>
+<rect x="181" y="179" width="180" height="15" fill="#e0e7eb"/>
+<rect x="181" y="179" width="90.0" height="15" fill="#116e72"/>
+<text x="372" y="192" font-weight="650" font-size="16">18</text>
+<text x="26" y="235" font-weight="550" font-size="16">Tile mean</text>
+<rect x="181" y="222" width="180" height="15" fill="#e0e7eb"/>
+<rect x="181" y="222" width="160.0" height="15" fill="#116e72"/>
+<text x="372" y="235" font-weight="650" font-size="16">32</text>
+<text x="26" y="278" font-weight="550" font-size="16">Tile maximum</text>
+<rect x="181" y="265" width="180" height="15" fill="#e0e7eb"/>
+<rect x="181" y="265" width="180.0" height="15" fill="#116e72"/>
+<text x="372" y="278" font-weight="650" font-size="16">36</text>
+<text x="26" y="321" font-weight="550" font-size="16">Global top</text>
+<rect x="181" y="308" width="180" height="15" fill="#e0e7eb"/>
+<rect x="181" y="308" width="180.0" height="15" fill="#116e72"/>
+<text x="372" y="321" font-weight="650" font-size="16">36</text>
+<text x="445" y="112" font-weight="650" font-size="17">Perturbed hits</text>
+<rect x="445" y="136" width="180" height="15" fill="#e0e7eb"/>
+<rect x="445" y="136" width="105.0" height="15" fill="#355c91"/>
+<text x="636" y="149" font-weight="650" font-size="16">21</text>
+<rect x="445" y="179" width="180" height="15" fill="#e0e7eb"/>
+<rect x="445" y="179" width="45.0" height="15" fill="#355c91"/>
+<text x="636" y="192" font-weight="650" font-size="16">9</text>
+<rect x="445" y="222" width="180" height="15" fill="#e0e7eb"/>
+<rect x="445" y="222" width="160.0" height="15" fill="#355c91"/>
+<text x="636" y="235" font-weight="650" font-size="16">32</text>
+<rect x="445" y="265" width="180" height="15" fill="#e0e7eb"/>
+<rect x="445" y="265" width="15.0" height="15" fill="#355c91"/>
+<text x="636" y="278" font-weight="650" font-size="16">3</text>
+<rect x="445" y="308" width="180" height="15" fill="#e0e7eb"/>
+<rect x="445" y="308" width="70.0" height="15" fill="#355c91"/>
+<text x="636" y="321" font-weight="650" font-size="16">14</text>
+<text x="709" y="112" font-weight="650" font-size="17">False alarms</text>
+<rect x="709" y="136" width="180" height="15" fill="#e0e7eb"/>
+<rect x="709" y="136" width="65.0" height="15" fill="#b3472e"/>
+<text x="900" y="149" font-weight="650" font-size="16">13</text>
+<rect x="709" y="179" width="180" height="15" fill="#e0e7eb"/>
+<rect x="709" y="179" width="70.0" height="15" fill="#b3472e"/>
+<text x="900" y="192" font-weight="650" font-size="16">14</text>
+<rect x="709" y="222" width="180" height="15" fill="#e0e7eb"/>
+<rect x="709" y="222" width="0.0" height="15" fill="#b3472e"/>
+<text x="900" y="235" font-weight="650" font-size="16">0</text>
+<rect x="709" y="265" width="180" height="15" fill="#e0e7eb"/>
+<rect x="709" y="265" width="180.0" height="15" fill="#b3472e"/>
+<text x="900" y="278" font-weight="650" font-size="16">36</text>
+<rect x="709" y="308" width="180" height="15" fill="#e0e7eb"/>
+<rect x="709" y="308" width="180.0" height="15" fill="#b3472e"/>
+<text x="900" y="321" font-weight="650" font-size="16">36</text>
+<text x="26" y="371" font-weight="400" font-size="15">A hit falls within 2 mm. False alarms count detections on perturbed pairs with no true loss.</text>
+</g>
+</svg>
