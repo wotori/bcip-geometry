@@ -45,6 +45,12 @@ At the same 1,288-byte budget the proposed tile maximum localized 36 of 36 clean
 
 On a new stepped surface, raising the threshold from 0.25 to 0.50 mm eliminated false alarms in the specified nulls. Tile maximum located all 128 stronger losses but missed 117 of the 128 weaker ones. Every weak hit at the high threshold required an error to coincide with the loss. [Paired switches](results/thresholds.csv) show why aggregate counts alone can mislead. The [full records](results/paired.csv) contain both predictions for each identical payload. [A coherent-error control](results/ambiguity.csv) gives two causes with indistinguishable observations.
 
+## Automatic PDF build
+
+[Paper PDF in GitHub Actions](https://github.com/wotori/bcip-geometry/actions/workflows/paper.yml) runs on pushes to main and pull requests. Select **Run workflow** to rebuild a branch manually. Open a successful run and download **BCIP-paper.pdf** under **Artifacts** while signed in to GitHub. The checked-in paper is a separate snapshot. The workflow has read-only repository access and never commits files.
+
+Each build moves the existing PDF aside, runs **make paper** and checks that regenerating the tracked results leaves them unchanged. A missing PDF, failed test, typesetting error or difference in the evidence stops upload. The workflow pins Tectonic 0.17.0 and Python 3.9.25 to match the original experiment series. In local checks, Python 3.12 changed some C64 location estimates and weights without changing the tables. Use Python 3.9 for byte-level comparison with the historical results.
+
 ## Reproduce the evidence
 
 Use Python 3.9 or newer. The experiments depend only on the standard library. The paper uses Tectonic, a XeTeX-based LaTeX engine, and Make. Tectonic may download TeX packages on first use.

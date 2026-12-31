@@ -1,0 +1,54 @@
+name: Paper PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  paper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # Match the Python series used to produce the committed spatial results.
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.9.25'
+
+      - name: Install Tectonic 0.17.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 --output tectonic.tar.gz \
+            https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          tar -xzf tectonic.tar.gz tectonic
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Test, regenerate evidence and typeset from source
+        run: |
+          if test -f paper/main.pdf; then
+            mv paper/main.pdf "$RUNNER_TEMP/previous.pdf"
+          fi
+          make paper
+          git diff --exit-code -- results/
+          test -s paper/main.pdf
+          cp paper/main.pdf "$RUNNER_TEMP/BCIP-paper.pdf"
+
+      - name: Upload the paper
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/BCIP-paper.pdf
+          if-no-files-found: error
+          archive: false
