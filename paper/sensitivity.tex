@@ -1,0 +1,57 @@
+\heading{7\quad Can a higher threshold solve the problem?}
+\topic{Exploratory design.} After viewing the pilot, we specified a
+\href{\repo/commit/a346aae4d1d35578f0f80115d6054588be4b53b2}{paired follow-up}.
+We kept each payload fixed and changed only the decoder threshold from
+0.25 to 0.50\,mm. A new stepped bowl has inner sample count
+$3+\lfloor ((2x-31)^2+(2y-31)^2)/320\rfloor$. Ellipses with
+$4\Delta x^2+9\Delta y^2\leq36$ cover 19 sites each. Centres range over
+$\{6,12,19,25\}^2$. The loss was zero, one sample (weak) or two (strong).
+For each centre, eight seeded draws moved the boundary inward at eight sites
+and outward at eight other sites. We shared errors across strengths.
+The \PairCount{} cases per condition reuse one shape.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rr rr rr@{}}
+\toprule
+&\multicolumn{2}{c}{Weak hits}&\multicolumn{2}{c}{Strong hits}&\multicolumn{2}{c}{Null FP}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Threshold (mm) & 0.25 & 0.50 & 0.25 & 0.50 & 0.25 & 0.50\\
+\midrule
+\ThresholdRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 3.} Hits within 2\,mm and false alarms out of \PairCount{}
+paired cases, using 64 records per selector except the full reference.
+All null displacements are bounded by 0.25\,mm, so the high threshold
+eliminates false alarms by construction.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rrrr rrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Weak loss}&\multicolumn{4}{c}{Strong loss}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Method & Lost & New & $M_L$ & $M_H$ & Lost & New & $M_L$ & $M_H$\\
+\midrule
+\SwitchRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 4.} Lost and new hits when raising the threshold.
+$M_L$ and $M_H$ count absent detections at low and high thresholds.
+See \evidence{thresholds.csv} and \evidence{paired.csv}.}
+
+\topic{A misleading improvement.} Tile maximum met the follow-up rule of fewer
+false alarms and no decrease in either hit count. Yet it lost every previous
+weak hit. Every new weak hit required an inward error on the true ellipse.
+Without such overlap the largest observed loss is only 0.25\,mm. The rule
+allowed a small number of noise-assisted successes to conceal many missed
+detections. We therefore cannot recommend this threshold for weak changes.
+
+\topic{Identifiability control.} A one-sample true loss on the ellipse and
+an unchanged surface with an identical coherent boundary error produced
+equal measured profiles in \SameProfiles{} of 16 placements
+(\evidence{ambiguity.csv}). Any deterministic decoder must return the same
+estimate in both worlds. Separating them requires additional information.

@@ -9,11 +9,11 @@
 \definecolor{muted}{HTML}{415A6B}
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
  pdftitle={What survives compression of a local thickness change?},
- pdfauthor={Wotori},pdfsubject={BCIP synthetic pilot, protocol 0.1}}
+ pdfauthor={Wotori},pdfsubject={BCIP synthetic experiments, protocols 0.1 and 0.2}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}\textbf{BCIP}\quad Geometry of paired surfaces}
 \fancyhead[R]{\small\sffamily\color{muted}Methods note\quad / \quad 31 December 2026}
-\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working paper 0.1\quad /\quad Synthetic experiment}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working paper 0.2\quad /\quad Synthetic experiment}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\parindent}{0pt}
@@ -23,8 +23,9 @@
 \newcommand{\topic}[1]{\textbf{\color{sea}#1}\enspace}
 \newcommand{\source}[2]{\href{#1}{#2}}
 \newcommand{\repo}{https://github.com/wotori/bcip-geometry}
-\newcommand{\evidence}[1]{\href{\repo/blob/789363e7a0c542b31ca1dd692e6619f9c9584fd1/results/#1}{\texttt{#1}}}
+\newcommand{\evidence}[1]{\href{\repo/blob/95e0582ef3dfb63d77b6802d4c86d0de22d74827/results/#1}{\texttt{#1}}}
 \input{../results/table.tex}
+\input{../results/thresholds.tex}
 \begin{document}
 \color{ink}
 {\fontsize{25}{28}\selectfont\sffamily\bfseries
@@ -39,9 +40,8 @@ a symmetric intersection alone cannot identify its direction. We then compare fi
 ways of retaining paired measurements. At \Payload{} bytes, choosing the largest
 absolute change per tile localized \TileHits/\Cases{} clean defects within 2\,mm.
 Eight one-sample boundary errors reduced this to \NoisyHits/\Cases{}. A tile mean
-localized \MeanHits/\Cases{} perturbed defects. All observations come from idealized
-columns with known correspondence. The experiment evaluates geometry and encoding
-only.
+localized \MeanHits/\Cases{} perturbed defects. Raising the threshold hid weak losses in a second
+experiment. Both studies use synthetic data with known correspondence.
 
 \heading{1\quad What a shared mask can tell us}
 The original BCIP proposal [1] suggested summarizing intersections between point clouds
@@ -226,7 +226,9 @@ alarm in 36 perturbed nulls. The next experiment should test robustness on
 new synthetic surfaces before any interpretation of changes in people.
 
 \newpage
-\heading{7\quad Scope and next experiments}
+\input{sensitivity.tex}
+\newpage
+\heading{8\quad Scope and next experiments}
 \topic{Relation to anatomy.} Structural MRI methods infer thickness from individual
 cortical surfaces [2]. Gyral parcellation [3] can define a region for measurement.
 Symmetric within-person processing helps limit visit-order bias [4]. The two
@@ -241,16 +243,16 @@ records retain a known location at a fixed storage cost. These experiments
 establish no priority claim for sampling and no predictive value for Alzheimer's
 disease.
 
-\topic{Limits.} The placements share a single surface and regular sampling lattice.
-They are dependent engineering cases. There is one random draw per placement.
-The perturbation is deliberately one-sided and lies exactly at the decision
-threshold. There is no acquisition noise model, registration estimation, partial
+\topic{Limits.} Within each experiment the placements share a surface and a regular lattice.
+They are dependent engineering cases. The initial experiment uses one random draw per placement
+and one-sided errors exactly at the decision threshold. The follow-up adds
+paired draws and errors in both directions. There is no acquisition noise model, registration estimation, partial
 volume model or test on held-out families. A single centroid can fall between
 several disjoint changes. Selection can preserve this centroid while losing
 the extent of the affected region.
 
-\topic{Next experiment.} Freeze a second protocol covering unseen curved
-surfaces, multiple defects, two-sided errors, subvoxel shifts and different
+\topic{Next experiment.} Develop a new protocol covering unseen curved
+surfaces, multiple defects, spatially correlated errors, shifts and different
 spacings. Retain the global and averaging baselines. Compare connected regions
 as well as their centroids. Evaluate scan--rescan uncertainty separately before
 planning any cohort analysis.
@@ -259,14 +261,14 @@ planning any cohort analysis.
 The \href{\repo/commit/7d2b74a4711b9f0f8a6b6dfb5e2b1df5fb794c77}{pilot protocol}
 precedes the experiment in the repository history. Run \texttt{make check} to
 recompute and compare the evidence, or \texttt{make paper} to rebuild the
-tables and this document. The \evidence{phantoms.csv} file records each prediction.
-The \evidence{targets.csv} file holds the separate reference centres. Counts are
-in \evidence{summary.csv}. No external data or fitted weights are needed.
+tables and this document. The \evidence{phantoms.csv} file records the first pilot predictions.
+The \evidence{targets.csv} file holds the separate reference centres. See \evidence{summary.csv}
+and \evidence{thresholds.csv} for both experiments. No external data or fitted weights are needed.
 
 \topic{Provenance.} The new implementation specifies the grid, matching radius,
 tie breaking and serialization independently. The 2024 thesis motivates the
 question. Its data and performance estimates play no part in the calculations.
-The code and protocol describe a pilot, without external peer review.
+The draft has not undergone external peer review.
 
 \heading{References}
 \begingroup\small
