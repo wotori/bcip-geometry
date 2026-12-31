@@ -1,0 +1,141 @@
+\heading{10\quad Can a local vote preserve weak losses?}
+\topic{A directed rule.} For a column with observed outer height $h_j$ and
+inner height $b_j$ at visit $j$, let $O=h_0-h_1$ and $I=b_0-b_1$.
+Translating the second inner endpoint to the first leaves a signed outer gap
+\[
+  D=O-I=(h_0-b_0)-(h_1-b_1).
+\]
+Common vertical motion cancels. Set $\tau=0.125$\,mm and mark the centre of a
+$3\times3$ neighbourhood when at least five sites have $D>\tau$. This directed
+extension requires both boundaries. It is exactly a threshold on the median
+width loss, since the fifth ordered value exceeds $\tau$ precisely when at
+least five values exceed it. Four spurious votes alone cannot activate a
+window. The same rule can erase a genuine isolated change.
+
+\begin{center}
+\begin{tikzpicture}[x=0.35cm,y=0.35cm,font=\sffamily\footnotesize]
+\foreach \offset/\radius/\tone/\labeltext in
+{0/4/sea/True disc,10/2/sea/After vote,24/2/rust/Biased patch,34/1/rust/After vote}{
+\begin{scope}[shift={(\offset,0)}]
+\node at (2.5,6.1) {\labeltext};
+\foreach \i in {0,...,4}{
+\foreach \j in {0,...,4}{
+\pgfmathtruncatemacro{\rr}{(\i-2)^2+(\j-2)^2}
+\ifnum\rr>\radius
+\fill[ink!10] (\i,\j) rectangle ++(.9,.9);
+\else
+\fill[\tone] (\i,\j) rectangle ++(.9,.9);
+\fi}}
+\end{scope}}
+\foreach \dx in {0,24}{
+\draw[->,thick,muted] (\dx+5.9,2.4) -- (\dx+9,2.4);}
+\end{tikzpicture}
+\end{center}
+{\small\topic{Figure 4.} With no other errors, voting maps a 13-site loss
+to nine centres and a nine-site measurement bias to five. Both trigger an
+alarm. Even the clean loss has support Dice $18/22$ after voting.}
+
+\topic{Paired tests.} The \href{\repo/blob/7318909/docs/robustness-protocol.md}{first protocol}
+uses 64 examples each on a ridge and a saddle. Repeat each at horizontal
+offsets $0,-1,+1$\,mm. Perturb each measured endpoint independently by
+$-1/32$, 0 or $1/32$\,mm with equal probability. Add errors of $\pm0.25$\,mm
+at 64 distinct follow-up sites, balanced by sign and boundary. Hold errors
+fixed within each example. Impose a loss on 13 sites within 2\,mm of a centre.
+Controls include common motion of both boundaries and a $3\times3$ patch of
+outer measurement bias, both 0.25\,mm inward without thinning.
+
+\topic{Readout.} Count active centres in each $4\times4$ tile. Use the strongest
+$2\times2$ tile window as in Section 8. An empty map misses a true loss. Any
+nonempty map on a negative is a false alarm. Score support before pooling
+as $2|S\cap T|/(|S|+|T|)$ for predicted sites $S$ and unshifted truth $T$.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rrrr rrr r@{}}
+\toprule
+&\multicolumn{4}{c}{Hits within 3\,mm}&\multicolumn{3}{c}{False alarms}&\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+Rule & 0.25 & 0.50 & 0.125 & Point & Null & Move & Patch & Dice\\
+\midrule
+\BoundaryRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 7.} Counts out of 384 repeated trials per condition.
+Depths are in mm. Point is a one-site 0.25\,mm loss. Dice averages the 0.25\,mm
+discs. The first two rows vote on $|O|$ and $O$. The next two threshold $D$
+directly at $>\tau$ and $\geq0.50$\,mm. The final two threshold the local mean
+and median of $D$ at $>\tau$. See \evidence{boundary-summary.csv}.}
+
+\topic{First decision.} Each cell required at least 58/64 hits at both 0.25
+and 0.50\,mm, at most three alarms each on null and motion, and mean weak
+Dice $\geq0.60$. Majority beat the high cutoff on weak hits and raw width on
+null alarms in every cell. Yet the shifted saddle gave 6 and 4 alarms per 64
+on each control, with Dice 0.585 at $-1$\,mm. Two cells failed
+(\evidence{decisions.csv}). A correct centre can hide poor spatial agreement.
+
+\newpage
+\heading{11\quad Estimating alignment from the inner surface}
+\topic{Separate follow-up.} After the two failures, we
+\href{\repo/blob/dbb5672/docs/alignment-protocol.md}{specified a second test}
+on 128 new draws from the same families. Width varies by up to 0.0625\,mm
+per horizontal step on the saddle. Comparing adjacent columns can therefore
+leave a residual even with no true loss. For each observed pair choose
+\[
+ \hat t=\arg\min_{t\in\{0,-1,+1\}}
+ \underset{1\leq x\leq30,\ 0\leq y\leq31}{\operatorname{median}}
+ \big|b_0(x,y)-b_1(x-t,y)\big|.
+\]
+Break ties in the displayed order. Compare widths at these paired locations.
+Use complete windows centred at $x=2,\ldots,29$ and $y=1,\ldots,30$ in all
+arms. Fixed majority forces $t=0$. Aligned majority and mean use $\hat t$.
+True offsets and targets enter only the evaluation.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr rr rr@{}}
+\toprule
+&&&\multicolumn{2}{c}{Null alarms}&\multicolumn{2}{c}{Weak Dice}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Family & Shift (mm) & Exact & Fixed & Aligned & Fixed & Aligned\\
+\midrule
+\OffsetRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 8.} Majority on the same crop. Exact is the smallest
+number of correct offsets out of 64 across null, motion, weak and strong.
+All six cells passed the absolute gates from Section 10 and the requirement
+of at least 58 exact offsets. Every nonzero offset improved weak Dice without
+increasing null alarms. See \evidence{alignment-decisions.csv}.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll rrr rrr@{}}
+\toprule
+&&\multicolumn{3}{c}{Hits by depth (mm)}&\multicolumn{3}{c}{False alarms}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Offset & Rule & 0.25 & 0.1875 & 0.125 & Null & Move & Patch\\
+\midrule
+\AlignmentRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 9.} Integer pools 384 trials across three offsets. Half
+uses the same 128 examples at $+0.5$\,mm with hard edges sampled analytically.
+The estimator has no half-step candidate. A location hit does not imply
+exact registration. See \evidence{alignment-summary.csv}.}
+
+\topic{Limits of the gain.} Across the two nonzero integer shifts mean weak
+Dice rose from 0.623 to 0.840. At 0.125\,mm the mean recovered more locations
+but also raised more noise alarms. At this exact cutoff a noiseless aligned
+disc gives zero votes. Errors can push observations above the cutoff.
+Both aligned rules accepted every biased patch at integer offsets. In the
+first study a disc-shaped bias also reproduced the complete measured input of
+weak loss in all 384 pairs (\evidence{identities.csv}). Distinguishing those
+causes requires evidence beyond the two measured surfaces.
+
+\topic{Interpretation.} The 384 trials reuse 128 base examples. They do
+not represent 384 independent samples. These tests concern the locations
+of imposed changes within a pair. They leave the clinical question of
+recurring locations across people open.

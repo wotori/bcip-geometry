@@ -21,6 +21,11 @@ Entries follow research decisions. For each iteration keep the question, protoco
 - **Trade-off.** At 0.1875 mm aligned majority localized 376/384. At 0.125 mm it localized 139/384 against 234/384 for aligned averaging, which raised 7 null alarms. The 3 × 3 bias triggered both aligned rules in every integer trial. Retain both comparators and test coherent errors next.
 - [Trial scores](results/alignment.csv) · [All offsets and conditions](results/alignment-summary.csv)
 
+### Working paper 0.4
+
+- [Read the paper](paper/main.pdf) · [LaTeX](paper/robustness.tex) · [Figure and generated tables](https://github.com/wotori/bcip-geometry/commit/c42b2df)
+- Sections 10–11 report both decisions, including the failed saddle cells. Figure 4 shows how local voting changes the extent of both true loss and bias. Tables 7–9 distinguish recovery of a location from support agreement and alarms on controls.
+
 ## 0.3 · 2026-12-31 · Spatial recurrence
 
 - Restored the question behind the 2024 thesis. Could the spatial arrangement of intersections recur across individuals beyond what is expected from amount of change alone? The clinical hypothesis remains open. See [the rationale](docs/recurrence.md).

@@ -42,6 +42,15 @@ class RuleChecks(unittest.TestCase):
         blob = counts(set(CENTRES))
         self.assertEqual((len(blob), sum(blob), blob[0], blob[9]), (64, 900, 9, 16))
 
+    def test_clean_support_shapes_in_figure_four(self):
+        def region(r_squared):
+            return {(x, y) for x, y in SITES if (x-15)**2 + (y-15)**2 <= r_squared}
+
+        disc, square, cross = region(4), region(2), region(1)
+        self.assertEqual((len(disc), len(square), len(cross)), (13, 9, 5))
+        self.assertEqual(majority(disc), square)
+        self.assertEqual(majority(square), cross)
+
     def test_match_stream_and_median_equivalence(self):
         surface = challenge("saddle", 27)
         a, b = surface.baseline(), surface.followup("weak", 1)

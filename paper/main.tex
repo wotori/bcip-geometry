@@ -9,11 +9,11 @@
 \definecolor{muted}{HTML}{415A6B}
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
  pdftitle={Can surface intersections locate a change in thickness?},
- pdfauthor={Wotori},pdfsubject={BCIP synthetic experiments, protocols 0.1 to 0.3}}
+ pdfauthor={Wotori},pdfsubject={BCIP synthetic experiments, protocols 0.1 to 0.4}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}\textbf{BCIP}\quad Geometry of paired surfaces}
 \fancyhead[R]{\small\sffamily\color{muted}Methods note\quad / \quad 31 December 2026}
-\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working paper 0.3\quad /\quad Synthetic experiment}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working paper 0.4\quad /\quad Synthetic experiment}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\parindent}{0pt}
@@ -23,10 +23,12 @@
 \newcommand{\topic}[1]{\textbf{\color{sea}#1}\enspace}
 \newcommand{\source}[2]{\href{#1}{#2}}
 \newcommand{\repo}{https://github.com/wotori/bcip-geometry}
-\newcommand{\evidence}[1]{\href{\repo/blob/7542556aeeb9881d84cbf8d35e875db077d94086/results/#1}{\texttt{#1}}}
+\newcommand{\evidence}[1]{\href{\repo/blob/c42b2dfa50785e3b45a29d5673f8b79aada4c2e1/results/#1}{\texttt{#1}}}
 \input{../results/table.tex}
 \input{../results/thresholds.tex}
 \input{../results/recurrence.tex}
+\input{../results/boundary.tex}
+\input{../results/alignment.tex}
 \begin{document}
 \color{ink}
 {\fontsize{25}{28}\selectfont\sffamily\bfseries
@@ -35,13 +37,13 @@ Can surface intersections locate\\a change in thickness?\par}
 {\sffamily Wotori\quad / \quad \href{\repo}{github.com/wotori/bcip-geometry}\par}
 \medskip
 
-\topic{Abstract.} Can the spatial arrangement of matches between two surfaces
-identify a recurring loss? We derive limits on overlap counts and visit symmetry,
-then compare five ways to retain paired widths. In a separate synthetic test,
-unsigned intersection centroids localized \PooledAligned/256 aligned changes within
-3\,mm in the plane. After a 1\,mm lateral shift only \PooledShift/512 placements
-met that criterion. A common motion of both boundaries produced identical outer
-matches without thinning. The tests use simulated surfaces and no clinical labels.
+\topic{Abstract.} Can intersections locate a recurring loss of thickness?
+We derive limits of overlap counts and test paired surfaces in simulation.
+Unsigned centroids localized \PooledAligned/256 aligned changes within 3\,mm
+but only \PooledShift/512 after a 1\,mm lateral shift. A directed rule measures
+both boundaries and votes on local width loss. On 128 new examples at three
+integer offsets, estimating the shift reduced null alarms from 13 to 0 while
+retaining all 384 locations at 0.25\,mm. Coherent bias still mimicked loss.
 
 \heading{1\quad What a shared mask can tell us}
 The original BCIP proposal [1] suggested summarizing intersections between point clouds
@@ -233,7 +235,9 @@ new synthetic surfaces before any interpretation of changes in people.
 \newpage
 \input{recurrence.tex}
 \newpage
-\heading{10\quad Scope and next experiments}
+\input{robustness.tex}
+\newpage
+\heading{12\quad Scope and next experiments}
 \topic{Anatomical motivation.} Individual white and pial surfaces [2], gyral
 labels [3] and within-person processing [4] offer a path to measurement. The
 original language question motivates separate analyses of left pars opercularis
@@ -247,24 +251,23 @@ experiments here establish no spatial signature of Alzheimer's disease.
 representations [5], sampled points for downstream tasks [6] and simulated
 atrophy in realistic MRI [10]. We isolate limits of the information available
 after matching. Our cases share a lattice, noise rules and placement design.
-The two held-out families test residual shifts under specified height functions.
-There is no image registration estimator, realistic MRI noise or independent
-patient cohort. A single centroid can hide a symmetric pair of losses within
-one tile. The paired-width comparator benefits from a smooth width field
-whose variation across one horizontal step is at most 0.0625\,mm. Its
-resilience to shifts here cannot establish superiority on real scans.
+The alignment test uses only three candidate translations and assumes stable
+inner geometry. A flat inner surface cannot reveal a lateral shift.
+The paired-width rule also benefits from modest variation in true width
+within each neighbourhood. No test includes realistic reconstruction
+errors or an independent patient cohort.
 
-\topic{Next study.} Keep the paired-width comparator. Measure repeatability
-under imperfect reconstruction, multiple changes, varying sampling density
-and realistic alignment errors. Split by person before learning templates.
-Require independent evidence that a recurring pattern differs from normal
-ageing after accounting for scanner, interval and total change.
+\topic{Next study.} Compare averaging and majority at matched false-alarm
+rates on unseen geometries. Vary bias extent, sampling density and local
+deformation. Test independent repeat measurements for coherent artifacts.
+Any later study of recurrence must separate participants before fitting and
+account for scanner, interval, total change and normal ageing.
 
 \heading{Reproduction}
 Run \texttt{make check} to recompute the evidence and \texttt{make paper} to
 build the tables, maps and paper. See \evidence{summary.csv},
-\evidence{thresholds.csv}, \evidence{recurrence.csv} and
-\href{\repo/blob/7542556aeeb9881d84cbf8d35e875db077d94086/results/recurrence_summary.csv}{the spatial summary}.
+\evidence{thresholds.csv}, \evidence{recurrence.csv},
+\evidence{robustness.csv} and \evidence{alignment.csv}.
 The 2024 thesis motivates the question. No archival performance estimates
 enter the results. This working draft has not undergone external peer review.
 
