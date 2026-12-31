@@ -73,9 +73,11 @@ def unpack(blob):
         yield Record(*values)
 
 
-def localize(blob):
+def localize(blob, threshold=.25):
     """Decoder has no access to the full field, target, case ID or method."""
-    hits = [r for r in unpack(blob) if r.delta <= -.25]
+    if not isfinite(threshold) or threshold <= 0:
+        raise ValueError("Expected a finite positive loss threshold")
+    hits = [r for r in unpack(blob) if r.delta <= -threshold]
     if not hits:
         return None
     weight = fsum(-r.delta for r in hits)

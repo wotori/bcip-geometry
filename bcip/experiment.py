@@ -1,32 +1,17 @@
 """Generate deterministic evidence, or check a committed snapshot in memory."""
 import argparse
-import csv
-import io
 import statistics
 import time
 import tracemalloc
-from math import dist
 from pathlib import Path
 
+from .scoring import coordinates, csv_text, score
 from .codec import BUDGETS, METHODS, encode, intersection, localize
 from .geometry import compare, extract, mean_point
 from .phantoms import CENTRES, CONDITIONS, MASK, case, volumes
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
-
-
-def csv_text(rows):
-    stream = io.StringIO()
-    writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
-    return stream.getvalue()
-
-
-def coordinates(point, prefix):
-    return {prefix + axis: "" if point is None else f"{point[i]:.6f}"
-            for i, axis in enumerate("xyz")}
 
 
 def controls():
@@ -45,16 +30,6 @@ def settings():
     for count in BUDGETS:
         for method in METHODS:
             yield method, count
-
-
-def score(target, estimate):
-    positive = target is not None
-    detected = estimate is not None
-    error = dist(target, estimate) if positive and detected else None
-    return dict(error_mm="" if error is None else f"{error:.6f}",
-                hit=int(error is not None and error <= 2),
-                miss=int(positive and not detected),
-                false_alarm=int(not positive and detected))
 
 
 def measure(index, condition):
@@ -119,12 +94,13 @@ def profile():
 
 def artifacts():
     from .report import figure, tex
+    from .sensitivity import artifacts as followup
     rows, targets, symmetric = run()
     summary = list(summarize(rows))
     return {"controls.csv": csv_text(list(controls())), "targets.csv": csv_text(targets),
             "phantoms.csv": csv_text(rows), "symmetry.csv": csv_text(symmetric),
             "summary.csv": csv_text(summary), "table.tex": tex(summary, symmetric),
-            "localization.svg": figure(summary)}
+            "localization.svg": figure(summary), **followup()}
 
 
 def main():
@@ -152,7 +128,7 @@ def main():
             path.write_bytes(data)
     if stale:
         raise SystemExit("Missing or stale evidence: " + ", ".join(stale))
-    print("Verified" if args.check else "Generated", "the synthetic pilot in results/")
+    print("Verified" if args.check else "Generated", "both experiments in results/")
 
 
 if __name__ == "__main__":

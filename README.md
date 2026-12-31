@@ -8,6 +8,10 @@
 
 At the same 1,288-byte budget the proposed tile maximum localized 36 of 36 clean changes within 2 mm, versus 29 for a regular grid. A simple global ranking also found all 36 with zero error. After eight one-sample boundary errors the tile maximum fell to 3 of 36 and flagged every perturbed negative control. Averaging reached 32 of 36 with zero false alarms in that condition. These results rule out advancing the tile maximum under the original protocol.
 
+### What changes when the threshold doubles?
+
+On a new stepped surface, raising the threshold from 0.25 to 0.50 mm eliminated false alarms in the specified nulls. Tile maximum located all 128 stronger losses but missed 117 of the 128 weaker ones. Every weak hit at the high threshold required an error to coincide with the loss. [Paired switches](results/thresholds.csv) show why aggregate counts alone can mislead. The [full records](results/paired.csv) contain both predictions for each identical payload. [A coherent-error control](results/ambiguity.csv) gives two causes with indistinguishable observations.
+
 ## Reproduce the evidence
 
 Use Python 3.9 or newer. The experiment depends only on the standard library. The paper uses Tectonic, a XeTeX-based LaTeX engine, and Make. Tectonic may download TeX packages on first use.
@@ -19,7 +23,7 @@ make check
 make paper
 ~~~
 
-Without Make, run the tests and compare the seven deterministic pilot artifacts directly.
+Without Make, run the tests and compare the deterministic artifacts from both experiments directly.
 
 ~~~sh
 python3 -m unittest discover -s tests -v

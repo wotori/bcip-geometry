@@ -3,7 +3,8 @@ import unittest
 
 from bcip.codec import (BUDGETS, HEADER, METHODS, SITE, encode, intersection,
                         localize, select, unpack)
-from bcip.experiment import measure, score, settings
+from bcip.experiment import measure, settings
+from bcip.scoring import score
 from bcip.geometry import Bounds, Record
 
 
