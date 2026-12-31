@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{15334A}
+\definecolor{sea}{HTML}{006862}
+\definecolor{rust}{HTML}{A33B24}
+\definecolor{pale}{HTML}{DEEEED}
+\definecolor{muted}{HTML}{415A6B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={What survives compression of a local thickness change?},
+ pdfauthor={Wotori},pdfsubject={BCIP synthetic pilot, protocol 0.1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\textbf{BCIP}\quad Geometry of paired surfaces}
+\fancyhead[R]{\small\sffamily\color{muted}Methods note\quad / \quad 31 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working paper 0.1\quad /\quad Synthetic experiment}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\topic}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\repo}{https://github.com/wotori/bcip-geometry}
+\newcommand{\evidence}[1]{\href{\repo/blob/789363e7a0c542b31ca1dd692e6619f9c9584fd1/results/#1}{\texttt{#1}}}
+\input{../results/table.tex}
+\begin{document}
+\color{ink}
+{\fontsize{25}{28}\selectfont\sffamily\bfseries
+What survives compression of a\\local thickness change?\par}
+{\large\sffamily\color{sea}A synthetic test of Brain Change Intersection Points\par}
+{\sffamily Wotori\quad / \quad \href{\repo}{github.com/wotori/bcip-geometry}\par}
+\medskip
+
+\topic{Abstract.} Can a compressed pair of surfaces preserve the location and direction
+of a small change? We show that overlap counts cannot localize a loss, and that
+a symmetric intersection alone cannot identify its direction. We then compare five
+ways of retaining paired measurements. At \Payload{} bytes, choosing the largest
+absolute change per tile localized \TileHits/\Cases{} clean defects within 2\,mm.
+Eight one-sample boundary errors reduced this to \NoisyHits/\Cases{}. A tile mean
+localized \MeanHits/\Cases{} perturbed defects. All observations come from idealized
+columns with known correspondence. The experiment evaluates geometry and encoding
+only.
+
+\heading{1\quad What a shared mask can tell us}
+The original BCIP proposal [1] suggested summarizing intersections between point clouds
+from two visits. A simpler question precedes compression. If a method returns all
+positive coordinates of the same binary mask at both visits, it always returns the
+same set. Instead, we use the mask to select columns and find two boundaries from
+each column's signal. The separation of the boundaries can vary inside a fixed mask.
+
+\begin{center}
+\begin{tikzpicture}[x=0.76cm,y=0.49cm,font=\sffamily\small]
+\foreach \offset/\name in {0/Visit 0,10/Visit 1}{
+\begin{scope}[shift={(\offset,0)}]
+\fill[ink!12] (0,0) rectangle (8,1);
+\fill[pale] (0,1) rectangle (8,4);
+\ifnum\offset=10
+\fill[white] (3,3.5) rectangle (5,4);
+\draw[rust,thick,densely dashed] (3,4)--(5,4);
+\draw[sea,very thick] (0,4)--(3,4)--(3,3.5)--(5,3.5)--(5,4)--(8,4);
+\else
+\draw[sea,very thick] (0,4)--(8,4);
+\fi
+\draw[ink,very thick] (0,1)--(8,1);
+\draw[muted,dashed] (1,0.2) rectangle (7,4.7);
+\node at (4,5.45) {\name};
+\end{scope}}
+\draw[<->,ink] (4,1.05)--(4,3.95) node[midway,right]{3.0 mm};
+\draw[<->,rust] (14,1.05)--(14,3.45) node[midway,right]{2.5 mm};
+\end{tikzpicture}
+\end{center}
+{\small\topic{Figure 1.} Schematic cross-section. The dashed search region stays
+fixed. The outer interface moves inward by two 0.25\,mm samples. The horizontal
+axis is schematic. The benchmark uses a stepped inner surface.}
+
+\heading{2\quad A localization bound for overlap counts}
+\topic{Proposition 1.} Let $A$ be a $10^3$ voxel cube on a 1\,mm lattice. Remove
+50 sites from its top layer on the left ($x=0,\ldots,4$) or right ($x=5,\ldots,9$).
+Both remainders $B$ give $|B|=|A\cap B|=950$ and Dice $=1900/1950$.
+Their loss centres are $(2,4.5,9)$ and $(7,4.5,9)$ in mm. A deterministic decoder
+of these counts returns a common point $p$. By the triangle inequality at least
+one error is $\geq 5/2$\,mm. This bound concerns counts. The spatial sets themselves
+still distinguish the losses. See \evidence{controls.csv}.\hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[x=0.235cm,y=0.235cm,font=\sffamily\small]
+\foreach \offset/\start/\centre in {0/0/2,20/5/7}{
+\begin{scope}[shift={(\offset,0)}]
+\fill[pale] (0,0) rectangle (10,10);
+\fill[rust!55] (\start,0) rectangle (\start+5,10);
+\draw[step=1,thin,white] (0,0) grid (10,10);
+\draw[thin,muted] (0,0) rectangle (10,10);
+\fill[ink] (\centre+0.5,5) circle (2.6pt);
+\node at (5,-1.7) {$x=\centre$ mm};
+\end{scope}}
+\node[align=center] at (15,5) {Same Dice\\$38/39$};
+\end{tikzpicture}
+\end{center}
+{\small\topic{Figure 2.} Top view of the cube. Rust squares mark removed voxels.
+Dots mark the projected centres of loss. Each column spans 1\,mm.}
+
+\newpage
+\heading{3\quad What disappears when visits are exchanged}
+\topic{Proposition 2.} Let $E(A,B)=E(B,A)$ be a visit-symmetric representation.
+If the desired signed change $d$ satisfies $d(B,A)=-d(A,B)$, then no deterministic
+decoder of $E$ can recover $d$ in both orders whenever $d\ne0$.
+
+\topic{Proof.} The predictor must return the same value $q$ for both inputs. In any
+norm, $2\lVert d\rVert\leq\lVert q-d\rVert+\lVert q+d\rVert$. At least one error
+is at least $\lVert d\rVert$.\hfill$\square$
+
+Our unsigned control retains the centroid of matched outer endpoints in each
+nonempty tile. The match radius is 0.125\,mm, below the lateral grid spacing.
+We store both endpoints in the centroid calculation. Swapping visits produced
+identical byte streams in \Identical{} of \Trials{} comparisons
+(\evidence{symmetry.csv}). A spatial hole may reveal a location. Its sign remains
+ambiguous. Adding visit-labelled unmatched points would change the premise.
+
+\heading{4\quad Synthetic measurement and encoding}
+\topic{Geometry.} The full grid consists of $32\times32$ columns with $x,y$
+from 0 to 31\,mm. Each has 24 samples at 0.25\,mm intervals. From the bottom,
+intensities are 100 for $w=4+\lfloor x/8\rfloor+\lfloor y/16\rfloor$ samples,
+60 for the next 12 samples, then 0. Thresholds 80 and 30 locate the two interfaces
+between successive samples. We measure the width of the middle band along the
+column. This definition measures vertical distance on the lattice. It assumes straight, aligned columns.
+
+\topic{Intervention.} At each centre in $\{4,9,13,18,22,27\}^2$, a closed disc
+of radius 2\,mm includes 13 lattice sites. We remove the two outermost middle-band
+samples at these sites. The reference centre is the mean of their original inner
+interface coordinates $(x,y,w/4)$. Only the scorer receives this target.
+Perturbed cases have eight further reductions of one sample at distinct seeded sites
+that can overlap the disc. Negative controls are unchanged pairs, reversed clean
+pairs and perturbations alone.
+
+\topic{Selectors.} We retain $K$ paired records. Regular selects the most central
+site of each square tile. Tile maximum, the directed BCIP candidate, selects the
+largest absolute observed change in each tile. Ties prefer the centre, then
+lexicographic order. Tile mean averages all five fields. Random samples without
+replacement. Global top sorts by absolute change across the entire field.
+All five selectors can inspect the complete paired input.
+
+\topic{Decoder.} Each site stores a 3D anchor $p_i$ and ordered widths $t_{0i},t_{1i}$.
+With $u_i=t_{0i}-t_{1i}$ and $S=\{i:u_i\geq0.25\ \mathrm{mm}\}$ we compute
+\[
+  \widehat c=\frac{\sum_{i\in S}u_i p_i}{\sum_{i\in S}u_i}
+  \quad(S\ne\varnothing), \qquad
+  \mathrm{bytes}(K)=8+20K .
+\]
+An empty $S$ gives no detection. A hit requires Euclidean error at most 2\,mm.
+The decoder receives only the serialized values. It cannot access the full field,
+generator, mask or case index.
+
+\topic{Worked example.} Consider three reported sites at $x=1,4,9$\,mm with
+the same $y,z$. If their losses are $0.50,0.25,0$\,mm, two sites qualify.
+The estimated $x$ is $(1\times0.50+4\times0.25)/0.75=2$\,mm. Interchanging
+the ordered widths now gives no detection. The coordinates alone could
+never distinguish the two orders.
+
+\topic{Analysis plan.} The primary comparison uses 64 records per method.
+The tile width is then the diameter of the imposed disc. Each selector sees
+the same pairs. Random sampling uses nested prefixes of a seeded permutation.
+At each placement we reuse the same eight errors in the corrupted loss and
+corrupted null. The unchanged field is repeated as a software check.
+
+\newpage
+\heading{5\quad Results at an equal storage budget}
+An eight-byte header and five float32 values per site cost \Payload{} bytes at
+$K=64$, a \Savings\% reduction from \ReferenceBytes{} bytes for the full paired
+field. This ratio excludes the original images, shared code and working memory.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr rrr rrr r@{}}
+\toprule
+&&\multicolumn{3}{c}{Clean loss}&\multicolumn{3}{c}{Perturbed loss}&Null\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Method & Bytes & Hits & Miss & mm & Hits & Miss & mm & FP\\
+\midrule
+\PilotRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 1.} Each condition has \Cases{} placements. Miss counts absent
+detections. A detection beyond 2\,mm is a failed localization. The mm columns
+give median error among detections only. FP counts false alarms on perturbed
+nulls. Clean nulls and reversed pairs produced \CleanAlarms{} alarms in total.}
+
+\heading{6\quad Why a clean success can fail}
+The protocol required at least 33 clean hits, at most one clean miss, no clean
+null or reversal alarms, at least 90\% storage savings and more hits than the
+regular grid. Tile maximum met the clean criteria, with \TileHits{} hits versus
+\GridHits{} for regular sampling. Global top also obtained \TopHits{} hits and
+zero clean error. All 13 changed sites outrank the other sites and fit even in
+the smallest budget, so their unweighted centre is exactly reproduced.
+
+\topic{False alarms are predictable.} On a perturbed null, every error has
+magnitude 0.25\,mm. Tile maximum retains at least one of these, so the common
+decoder always fires. A $4\times4$ tile mean has magnitude at most
+$8(0.25)/16=0.125$\,mm, even if all errors enter a single tile. It cannot trigger.
+This difference explains \FalseHits{} versus \MeanFalse{} false alarms.
+The same averaging can hide true loss. At $K=16$, an $8\times8$ tile containing
+the entire disc loses only $13(0.5)/64$\,mm on average.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rrr rrr rrr@{}}
+\toprule
+&\multicolumn{3}{c}{Clean hits}&\multicolumn{3}{c}{Perturbed hits}&\multicolumn{3}{c}{Null FP}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Records & 16 & 64 & 256 & 16 & 64 & 256 & 16 & 64 & 256\\
+\midrule
+\BudgetRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 2.} All budgets, with the same decoder. More records can
+admit more spurious changes. For global top, the smallest budget can retain
+at most three off-disc errors in addition to the 13 changed sites.}
+
+\medskip
+\topic{Decision.} Tile maximum exceeded the preselected limit of one false
+alarm in 36 perturbed nulls. The next experiment should test robustness on
+new synthetic surfaces before any interpretation of changes in people.
+
+\newpage
+\heading{7\quad Scope and next experiments}
+\topic{Relation to anatomy.} Structural MRI methods infer thickness from individual
+cortical surfaces [2]. Gyral parcellation [3] can define a region for measurement.
+Symmetric within-person processing helps limit visit-order bias [4]. The two
+left inferior frontal parcels \emph{pars opercularis} and \emph{pars triangularis}
+are possible future anatomical targets. They cannot establish individual language
+function. None of the synthetic columns has an anatomical label.
+
+\topic{Relation to prior work.} Hippocampal representations have been compared
+for dementia classification and survival modelling [5]. Task-aware point sampling
+also predates this work [6]. Our narrower question is whether signed paired
+records retain a known location at a fixed storage cost. These experiments
+establish no priority claim for sampling and no predictive value for Alzheimer's
+disease.
+
+\topic{Limits.} The placements share a single surface and regular sampling lattice.
+They are dependent engineering cases. There is one random draw per placement.
+The perturbation is deliberately one-sided and lies exactly at the decision
+threshold. There is no acquisition noise model, registration estimation, partial
+volume model or test on held-out families. A single centroid can fall between
+several disjoint changes. Selection can preserve this centroid while losing
+the extent of the affected region.
+
+\topic{Next experiment.} Freeze a second protocol covering unseen curved
+surfaces, multiple defects, two-sided errors, subvoxel shifts and different
+spacings. Retain the global and averaging baselines. Compare connected regions
+as well as their centroids. Evaluate scan--rescan uncertainty separately before
+planning any cohort analysis.
+
+\heading{Reproduction}
+The \href{\repo/commit/7d2b74a4711b9f0f8a6b6dfb5e2b1df5fb794c77}{pilot protocol}
+precedes the experiment in the repository history. Run \texttt{make check} to
+recompute and compare the evidence, or \texttt{make paper} to rebuild the
+tables and this document. The \evidence{phantoms.csv} file records each prediction.
+The \evidence{targets.csv} file holds the separate reference centres. Counts are
+in \evidence{summary.csv}. No external data or fitted weights are needed.
+
+\topic{Provenance.} The new implementation specifies the grid, matching radius,
+tie breaking and serialization independently. The 2024 thesis motivates the
+question. Its data and performance estimates play no part in the calculations.
+The code and protocol describe a pilot, without external peer review.
+
+\heading{References}
+\begingroup\small
+\setlength{\parskip}{5pt}
+\newcommand{\refentry}[2]{\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{[#1]}#2}
+\refentry{1}{Wotori. \emph{Early Stages Alzheimer's Disease Analysis Using PointNet for Classification and Prediction}. Master's thesis, 2024, section 4.5.3. Unpublished source of the BCIP concept.}
+\refentry{2}{Fischl B, Dale AM. \source{https://doi.org/10.1073/pnas.200033797}{Measuring the thickness of the human cerebral cortex from magnetic resonance images}. PNAS, 2000.}
+\refentry{3}{Desikan RS et al. \source{https://doi.org/10.1016/j.neuroimage.2006.01.021}{An automated labeling system for subdividing the human cerebral cortex on MRI scans into gyral based regions of interest}. NeuroImage, 2006.}
+\refentry{4}{Reuter M et al. \source{https://pmc.ncbi.nlm.nih.gov/articles/PMC3389460/}{Within-subject template estimation for unbiased longitudinal image analysis}. NeuroImage, 2012.}
+\refentry{5}{Sarasua I et al. \source{https://doi.org/10.1038/s41598-022-12533-6}{Hippocampal representations for deep learning on Alzheimer's disease}. Scientific Reports, 2022.}
+\refentry{6}{Dovrat O, Lang I, Avidan S. \source{https://arxiv.org/abs/1812.01659}{Learning to Sample}. CVPR, 2019.}
+\endgroup
+\end{document}
