@@ -45,6 +45,13 @@ The original run used CPython 3.9.6 on macOS arm64 and Tectonic 0.17.0. Byte ide
 4. [Score every prediction](bcip/experiment.py). Join [predictions](results/phantoms.csv) to targets by case and condition. The paper uses [computed table rows](results/table.tex).
 5. Inspect the [equal-overlap counterexample](results/controls.csv) and [visit-order check](results/symmetry.csv). A symmetric representation loses the sign of a change even when its location is visible.
 
+## Design and next steps
+
+- [BCIP specification and limits of the two proofs](docs/bcip-spec.md)
+- [Anatomical assumptions and exclusions](docs/atlas-audit.md)
+- [Related work and primary sources](docs/related-work.md)
+- [Research status and next experiments](ROADMAP.md)
+
 ## Scope
 
 All inputs here are generated from equations. No human scans, atlas files, patient-level measurements or thesis archive are needed. The synthetic widths are distances along known columns. This project has no validated diagnostic or prognostic use. Keep any future individual imaging data outside the repository.
