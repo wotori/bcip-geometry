@@ -2,6 +2,11 @@
 
 Entries follow research decisions. For each iteration keep the question, protocol, results including failures, and next decision. Links pin the historical versions where relevant. These are working drafts.
 
+## 0.4 · 2026-12-31 · Boundary errors and weak losses
+
+- **Question.** Can we keep a weak local change while suppressing isolated boundary errors and motion of both surfaces? The [protocol](docs/robustness-protocol.md) fixes the rule, comparators, two new geometries, stress cases and decision before evaluation.
+- **Design.** Keep the spatial locations of directed mismatches after aligning inner endpoints within each column. Compare local majority with simple averaging, higher thresholds and outer-only rules. Include a systematic measurement bias indistinguishable from thinning.
+
 ## 0.3 · 2026-12-31 · Spatial recurrence
 
 - Restored the question behind the 2024 thesis. Could the spatial arrangement of intersections recur across individuals beyond what is expected from amount of change alone? The clinical hypothesis remains open. See [the rationale](docs/recurrence.md).
@@ -19,7 +24,7 @@ Entries follow research decisions. For each iteration keep the question, protoco
 
 ### Working paper 0.3
 
-- [Read the paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Maps and tables](https://github.com/wotori/bcip-geometry/commit/7542556)
+- [Read the paper](https://github.com/wotori/bcip-geometry/blob/2202568/paper/main.pdf) · [LaTeX](https://github.com/wotori/bcip-geometry/blob/2202568/paper/main.tex) · [Maps and tables](https://github.com/wotori/bcip-geometry/commit/7542556)
 - Sections 8–9 revisit intersection coordinates directly. Figure 3 and Tables 5–6 use the same generated data as the repository figure. Section 10 gives limits on anatomical interpretation and conditions for a later imaging study.
 
 ## 0.2 · 2026-12-31 · Decoder threshold
