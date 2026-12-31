@@ -1,0 +1,124 @@
+\heading{8\quad Can a spatial pattern recur across surfaces?}
+\topic{Question.} Symmetry precludes recovery of direction from overlap alone
+(Section 3). Location is a different target. In an exploratory check, the
+\Cases{} clean pilot placements produced \UniqueMaps{} distinct unordered sets of
+planar intersection centroids (\evidence{uniqueness.csv}). A distinct code for
+each example does not tell us how a new example will be localized. We therefore
+fixed a \href{\repo/commit/ed5917b1d12ae814a786ebcc36a62c2586cebffd}{new protocol}
+before generating the following cases.
+
+\topic{Matched placements.} We generated 64 pairs per surface family on the
+same $32\times32$ grid. Each pair contained two longitudinal examples.
+One placed a 0.5\,mm loss at a recurring location, the other at a dispersed
+location. Both used the same 13-site disc, background surface and noise.
+The recurring centres filled two $4\times4$ tiles with lower corners $(8,8)$
+and $(20,20)$. Dispersed centres occupied a randomly chosen interior tile
+with the same within-tile offset. Coincident targets were allowed. The
+group difference is imposed by design.
+
+\topic{Geometry.} We evaluated analytic interfaces directly. At grid site $p$
+the baseline outer and inner heights are $H(p)$ and $H(p)-W(p)$. Width $W$
+ranges from 3 to 3.5\,mm. Follow-up subtracts a loss $L$ from the outer height
+and adds a perturbation $\epsilon$ of $+0.25$ or $-0.25$\,mm at eight sites
+each. A residual lateral shift $s$ samples the follow-up at $p+(s,0)$.
+The \href{\repo/blob/7542556aeeb9881d84cbf8d35e875db077d94086/bcip/surfaces.py}{generator}
+specifies the three height functions and seeds. We fit on a wave surface,
+then evaluated on folds and a quadratic bowl.
+
+\topic{Unsigned readouts.} For each $4\times4$ tile, C64 receives only the
+centroid of outer matches within 0.125\,mm. We discard height and stream order.
+Tile strength is planar distance from its nominal centre divided by
+$\sqrt{4.5}$\,mm, with strength 1 for an empty tile. C1024 receives unpooled
+matches and counts the missing fraction per tile. The lattice is known. A
+paired-width comparator counts fractions losing at least 0.25\,mm. Controls
+use mean baseline width or a constant mask. These are information comparisons
+at different storage costs.
+
+\topic{Ranking and location.} Scale each map to sum to one, keeping zero maps
+zero. For each readout, subtract the mean dispersed development map from the
+mean recurrent map. Take its dot product with the new map. A recurrence
+flag requires a score above the 61st ordered dispersed development score.
+Separately, select the $2\times2$ tile window with greatest total strength
+and estimate its weighted mean of nominal tile centres. Ties use lexicographic
+order. A zero map abstains. The preselected hit radius is 3\,mm in the plane,
+roughly the tile half-diagonal. These hits cannot be compared directly to
+the 3D errors at 2\,mm in the earlier experiments.
+
+\topic{Why alignment matters.} At zero shift the outer match rule simplifies to
+\[
+ |H(p)-[H(p)-L(p)+\epsilon(p)]|\leq0.125
+ \quad\Longleftrightarrow\quad |L(p)-\epsilon(p)|\leq0.125 .
+\]
+Thus $H$ cancels. Aligned performance tests the placement geometry and noise.
+At nonzero shift the term $H(p)-H(p+(s,0))$ can dominate the same rule.
+
+\topic{A collision after pooling.} Consider a flat tile with all 16 lattice
+sites matched. Its centroid is $(1.5,1.5)$ in local coordinates. Now thin
+only $(1,1)$ and $(2,2)$ by 0.5\,mm. These sites cease to match. The
+remaining 14 sites still have centroid $(1.5,1.5)$, with the original height.
+Consequently C64 stores identical bytes for both cases. C1024 distinguishes
+them. The latter is equivalent to an unsigned list of missing sites on this
+known complete grid. That equivalence need not hold on an irregular mesh.
+
+\topic{Controls.} We tested a perturbed pair with no true loss and
+a coherent displacement of both boundaries at the recurrent location. Both
+retain the same background perturbation. Neither has a true thinning target.
+We count recurrence flags separately from localization hits.
+
+\newpage
+\heading{9\quad Recovering a location does not identify a cause}
+\begin{center}
+\begin{tikzpicture}[x=0.405cm,y=0.405cm]
+\SpatialMaps
+\end{tikzpicture}
+\end{center}
+{\small\topic{Figure 3.} Mean normalized C64 maps on the bowl, 64 examples per
+panel. A tile spans $4\times4$\,mm. Darker colours indicate greater mean
+share of the map total, from 0 to \MapMaximum\%. The first and fourth panels
+coincide. Only the first of those two has imposed thinning. See \evidence{maps.csv}.}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l rrrr rrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Folds}&\multicolumn{4}{c}{Bowl}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Input & PC & AUC & Hits & Move & PC & AUC & Hits & Move\\
+\midrule
+\SpatialRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 5.} Aligned results. Paired concordance (PC) counts a
+higher recurrent score as one win and a tie as half across 64 pairs. AUC uses
+all $64^2$ comparisons between synthetic groups. Hits are out of 128 placements.
+Move counts flags on 64 coherent displacements without imposed thinning.}
+
+\topic{Identical observations.} C64 localized \PooledAligned{} of 256 aligned
+changes. Yet moving both interfaces inward by the same amount preserves width
+and gives the same outer stream as thinning in \IdenticalOuter{} of 128 comparisons.
+C64 flagged \PooledCoherent{} of these 128 displacements, compared with
+\WidthCoherent{} for paired width. No model seeing only these outer intersections
+can distinguish the two causes in this construction.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr r rrr rr@{}}
+\toprule
+&&C64&\multicolumn{3}{c}{Hits out of 128}&\multicolumn{2}{c}{C64 flags}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Family & Shift (mm) & PC & C64 & C1024 & Width & Recurrent & Error only\\
+\midrule
+\StressRows
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\topic{Table 6.} Residual shifts reuse the same placements. Each flag
+count has denominator 64. The frozen C64 threshold produced no positive flags
+under shifts even when relative ranking remained informative.}
+
+\topic{Decision.} Both aligned families met the criteria of PC at least 0.75
+and at least 96 hits. Every shifted C64 condition failed localization
+(\PooledShift/512 pooled hits). The coherent control exceeded four allowed
+flags per family. The data support a location signal under alignment and
+reject using this input alone to infer thinning.

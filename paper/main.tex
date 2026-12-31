@@ -8,12 +8,12 @@
 \definecolor{pale}{HTML}{DEEEED}
 \definecolor{muted}{HTML}{415A6B}
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
- pdftitle={What survives compression of a local thickness change?},
- pdfauthor={Wotori},pdfsubject={BCIP synthetic experiments, protocols 0.1 and 0.2}}
+ pdftitle={Can surface intersections locate a change in thickness?},
+ pdfauthor={Wotori},pdfsubject={BCIP synthetic experiments, protocols 0.1 to 0.3}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}\textbf{BCIP}\quad Geometry of paired surfaces}
 \fancyhead[R]{\small\sffamily\color{muted}Methods note\quad / \quad 31 December 2026}
-\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working paper 0.2\quad /\quad Synthetic experiment}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Working paper 0.3\quad /\quad Synthetic experiment}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \setlength{\parindent}{0pt}
@@ -23,25 +23,25 @@
 \newcommand{\topic}[1]{\textbf{\color{sea}#1}\enspace}
 \newcommand{\source}[2]{\href{#1}{#2}}
 \newcommand{\repo}{https://github.com/wotori/bcip-geometry}
-\newcommand{\evidence}[1]{\href{\repo/blob/95e0582ef3dfb63d77b6802d4c86d0de22d74827/results/#1}{\texttt{#1}}}
+\newcommand{\evidence}[1]{\href{\repo/blob/7542556aeeb9881d84cbf8d35e875db077d94086/results/#1}{\texttt{#1}}}
 \input{../results/table.tex}
 \input{../results/thresholds.tex}
+\input{../results/recurrence.tex}
 \begin{document}
 \color{ink}
 {\fontsize{25}{28}\selectfont\sffamily\bfseries
-What survives compression of a\\local thickness change?\par}
+Can surface intersections locate\\a change in thickness?\par}
 {\large\sffamily\color{sea}A synthetic test of Brain Change Intersection Points\par}
 {\sffamily Wotori\quad / \quad \href{\repo}{github.com/wotori/bcip-geometry}\par}
 \medskip
 
-\topic{Abstract.} Can a compressed pair of surfaces preserve the location and direction
-of a small change? We show that overlap counts cannot localize a loss, and that
-a symmetric intersection alone cannot identify its direction. We then compare five
-ways of retaining paired measurements. At \Payload{} bytes, choosing the largest
-absolute change per tile localized \TileHits/\Cases{} clean defects within 2\,mm.
-Eight one-sample boundary errors reduced this to \NoisyHits/\Cases{}. A tile mean
-localized \MeanHits/\Cases{} perturbed defects. Raising the threshold hid weak losses in a second
-experiment. Both studies use synthetic data with known correspondence.
+\topic{Abstract.} Can the spatial arrangement of matches between two surfaces
+identify a recurring loss? We derive limits on overlap counts and visit symmetry,
+then compare five ways to retain paired widths. In a separate synthetic test,
+unsigned intersection centroids localized \PooledAligned/256 aligned changes within
+3\,mm in the plane. After a 1\,mm lateral shift only \PooledShift/512 placements
+met that criterion. A common motion of both boundaries produced identical outer
+matches without thinning. The tests use simulated surfaces and no clinical labels.
 
 \heading{1\quad What a shared mask can tell us}
 The original BCIP proposal [1] suggested summarizing intersections between point clouds
@@ -168,7 +168,10 @@ corrupted null. The unchanged field is repeated as a software check.
 \heading{5\quad Results at an equal storage budget}
 An eight-byte header and five float32 values per site cost \Payload{} bytes at
 $K=64$, a \Savings\% reduction from \ReferenceBytes{} bytes for the full paired
-field. This ratio excludes the original images, shared code and working memory.
+field. This ratio counts raw records only.
+With byte shuffling and zlib, median sizes in this pilot were 254 bytes for
+the full field and 127 for tile maximum (\evidence{storage-reference.csv}).
+This exploratory result is specific to the regular synthetic lattice.
 
 \begin{center}
 \small
@@ -228,57 +231,56 @@ new synthetic surfaces before any interpretation of changes in people.
 \newpage
 \input{sensitivity.tex}
 \newpage
-\heading{8\quad Scope and next experiments}
-\topic{Relation to anatomy.} Structural MRI methods infer thickness from individual
-cortical surfaces [2]. Gyral parcellation [3] can define a region for measurement.
-Symmetric within-person processing helps limit visit-order bias [4]. The two
-left inferior frontal parcels \emph{pars opercularis} and \emph{pars triangularis}
-are possible future anatomical targets. They cannot establish individual language
-function. None of the synthetic columns has an anatomical label.
+\input{recurrence.tex}
+\newpage
+\heading{10\quad Scope and next experiments}
+\topic{Anatomical motivation.} Individual white and pial surfaces [2], gyral
+labels [3] and within-person processing [4] offer a path to measurement. The
+original language question motivates separate analyses of left pars opercularis
+and pars triangularis. Language-selective and domain-general regions can
+coexist in this area [7]. Gyral labels alone do not localize language function.
+Regional trajectories [8] and individual variation [9] motivate testing several
+patterns, including medial temporal and posterior cingulate regions. The
+experiments here establish no spatial signature of Alzheimer's disease.
 
-\topic{Relation to prior work.} Hippocampal representations have been compared
-for dementia classification and survival modelling [5]. Task-aware point sampling
-also predates this work [6]. Our narrower question is whether signed paired
-records retain a known location at a fixed storage cost. These experiments
-establish no priority claim for sampling and no predictive value for Alzheimer's
-disease.
+\topic{Contribution and limits.} Previous studies have compared hippocampal
+representations [5], sampled points for downstream tasks [6] and simulated
+atrophy in realistic MRI [10]. We isolate limits of the information available
+after matching. Our cases share a lattice, noise rules and placement design.
+The two held-out families test residual shifts under specified height functions.
+There is no image registration estimator, realistic MRI noise or independent
+patient cohort. A single centroid can hide a symmetric pair of losses within
+one tile. The paired-width comparator benefits from a smooth width field
+whose variation across one horizontal step is at most 0.0625\,mm. Its
+resilience to shifts here cannot establish superiority on real scans.
 
-\topic{Limits.} Within each experiment the placements share a surface and a regular lattice.
-They are dependent engineering cases. The initial experiment uses one random draw per placement
-and one-sided errors exactly at the decision threshold. The follow-up adds
-paired draws and errors in both directions. There is no acquisition noise model, registration estimation, partial
-volume model or test on held-out families. A single centroid can fall between
-several disjoint changes. Selection can preserve this centroid while losing
-the extent of the affected region.
-
-\topic{Next experiment.} Develop a new protocol covering unseen curved
-surfaces, multiple defects, spatially correlated errors, shifts and different
-spacings. Retain the global and averaging baselines. Compare connected regions
-as well as their centroids. Evaluate scan--rescan uncertainty separately before
-planning any cohort analysis.
+\topic{Next study.} Keep the paired-width comparator. Measure repeatability
+under imperfect reconstruction, multiple changes, varying sampling density
+and realistic alignment errors. Split by person before learning templates.
+Require independent evidence that a recurring pattern differs from normal
+ageing after accounting for scanner, interval and total change.
 
 \heading{Reproduction}
-The \href{\repo/commit/7d2b74a4711b9f0f8a6b6dfb5e2b1df5fb794c77}{pilot protocol}
-precedes the experiment in the repository history. Run \texttt{make check} to
-recompute and compare the evidence, or \texttt{make paper} to rebuild the
-tables and this document. The \evidence{phantoms.csv} file records the first pilot predictions.
-The \evidence{targets.csv} file holds the separate reference centres. See \evidence{summary.csv}
-and \evidence{thresholds.csv} for both experiments. No external data or fitted weights are needed.
-
-\topic{Provenance.} The new implementation specifies the grid, matching radius,
-tie breaking and serialization independently. The 2024 thesis motivates the
-question. Its data and performance estimates play no part in the calculations.
-The draft has not undergone external peer review.
+Run \texttt{make check} to recompute the evidence and \texttt{make paper} to
+build the tables, maps and paper. See \evidence{summary.csv},
+\evidence{thresholds.csv}, \evidence{recurrence.csv} and
+\href{\repo/blob/7542556aeeb9881d84cbf8d35e875db077d94086/results/recurrence_summary.csv}{the spatial summary}.
+The 2024 thesis motivates the question. No archival performance estimates
+enter the results. This working draft has not undergone external peer review.
 
 \heading{References}
 \begingroup\small
-\setlength{\parskip}{5pt}
-\newcommand{\refentry}[2]{\par\hangindent=1.6em\hangafter=1\makebox[1.6em][l]{[#1]}#2}
+\setlength{\parskip}{2.8pt}
+\newcommand{\refentry}[2]{\par\hangindent=2.2em\hangafter=1\makebox[2.2em][l]{[#1]}#2}
 \refentry{1}{Wotori. \emph{Early Stages Alzheimer's Disease Analysis Using PointNet for Classification and Prediction}. Master's thesis, 2024, section 4.5.3. Unpublished source of the BCIP concept.}
 \refentry{2}{Fischl B, Dale AM. \source{https://doi.org/10.1073/pnas.200033797}{Measuring the thickness of the human cerebral cortex from magnetic resonance images}. PNAS, 2000.}
 \refentry{3}{Desikan RS et al. \source{https://doi.org/10.1016/j.neuroimage.2006.01.021}{An automated labeling system for subdividing the human cerebral cortex on MRI scans into gyral based regions of interest}. NeuroImage, 2006.}
 \refentry{4}{Reuter M et al. \source{https://pmc.ncbi.nlm.nih.gov/articles/PMC3389460/}{Within-subject template estimation for unbiased longitudinal image analysis}. NeuroImage, 2012.}
 \refentry{5}{Sarasua I et al. \source{https://doi.org/10.1038/s41598-022-12533-6}{Hippocampal representations for deep learning on Alzheimer's disease}. Scientific Reports, 2022.}
 \refentry{6}{Dovrat O, Lang I, Avidan S. \source{https://arxiv.org/abs/1812.01659}{Learning to Sample}. CVPR, 2019.}
+\refentry{7}{Fedorenko E et al. \source{https://doi.org/10.1016/j.cub.2012.09.011}{Language-selective and domain-general regions lie side by side within Broca's area}. Current Biology, 2012.}
+\refentry{8}{McDonald CR et al. \source{https://doi.org/10.1212/WNL.0b013e3181b16431}{Regional rates of neocortical atrophy from normal aging to early Alzheimer disease}. Neurology, 2009.}
+\refentry{9}{Verdi S et al. \source{https://doi.org/10.1002/alz.14174}{Personalizing progressive changes to brain structure in Alzheimer's disease using normative modeling}. Alzheimer's \& Dementia, 2024.}
+\refentry{10}{Rusak F et al. \source{https://doi.org/10.1016/j.media.2022.102576}{Quantifiable brain atrophy synthesis for benchmarking of cortical thickness estimation methods}. Medical Image Analysis, 2022.}
 \endgroup
 \end{document}

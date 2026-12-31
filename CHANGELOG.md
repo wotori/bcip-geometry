@@ -17,6 +17,11 @@ Entries follow research decisions. For each iteration keep the question, protoco
 - **Decision.** The aligned test passed. The robustness criteria failed. Keep the spatial question and require boundary-specific information and alignment checks before interpreting an overlap as thinning.
 - [Trial scores](results/recurrence.csv) · [Summary](results/recurrence_summary.csv) · [Coherent control](results/displacement.csv) · [Pilot uniqueness](results/uniqueness.csv) · [Exploratory storage](results/storage-reference.csv)
 
+### Working paper 0.3
+
+- [Read the paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Maps and tables](https://github.com/wotori/bcip-geometry/commit/7542556)
+- Sections 8–9 revisit intersection coordinates directly. Figure 3 and Tables 5–6 use the same generated data as the repository figure. Section 10 gives limits on anatomical interpretation and conditions for a later imaging study.
+
 ## 0.2 · 2026-12-31 · Decoder threshold
 
 [Design](https://github.com/wotori/bcip-geometry/commit/a346aae) · [Code and data](https://github.com/wotori/bcip-geometry/commit/95e0582) · [Draft](https://github.com/wotori/bcip-geometry/blob/af06346/paper/main.pdf)
