@@ -2,7 +2,7 @@
 
 **Can a compressed record tell us where a surface changed?** This repository tests Brain Change Intersection Points on synthetic 3D data. It starts from a 2024 master's thesis and builds a new, independently specified experiment. The paper is a working draft.
 
-[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Protocol](docs/protocol.md) · [All scores](results/summary.csv) · [Threshold follow-up](docs/sensitivity.md)
+[Changelog](CHANGELOG.md) · [Spatial hypothesis](docs/recurrence.md) · [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Protocol](docs/protocol.md) · [All scores](results/summary.csv) · [Threshold follow-up](docs/sensitivity.md)
 
 ![Localization results at 64 records](results/localization.svg)
 
