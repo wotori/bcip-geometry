@@ -12,6 +12,12 @@ The status below tracks evidence in this repository. A successful software check
 - [x] Compare five encoders and a full-field reference, reporting bytes, errors, misses and false alarms.
 - [x] Evaluate new geometry and paired threshold changes under a [follow-up protocol](docs/sensitivity.md).
 - [x] Generate paper tables and the repository figure from deterministic predictions.
+- [x] Revisit the original overlap-only hypothesis with a [matched placement experiment](docs/recurrence-protocol.md). Test shifts, mask and baseline controls, and coherent displacement. The robustness criteria failed.
+- [x] Compare raw record sizes with [lossless compression](docs/reading-results.md) on the first two synthetic studies.
+
+## Next decision after 0.3
+
+Test a boundary-aware alternative against the simple paired-width comparator. Preserve the existing failure cases and define a new held-out split before tuning. A convincing next result would recover the location under imperfect alignment **and** reject common motion of both boundaries without erasing weak signals. PointNet can only learn differences present in its inputs. Keep the clinical hypothesis separate from these geometry experiments.
 
 ## Open scientific questions
 

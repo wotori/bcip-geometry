@@ -6,6 +6,7 @@ from bcip.codec import HEADER, XYZ, encode, intersection
 from bcip.geometry import Bounds, Record
 from bcip.phantoms import SITES
 from bcip.recurrence import pilot_check, wins
+from bcip.recurrence_report import PANELS, heatmap
 from bcip.spatial import (BINS, BLOCKS, CENTRES, fit, locate, locations, normalized,
                           observe, overlap_feature)
 from bcip.storage import pack, unpack
@@ -120,6 +121,15 @@ class ReadoutChecks(unittest.TestCase):
         self.assertEqual(sum(model.score(b) > model.threshold for b in negatives), 3)
         self.assertEqual(model.score(positive), model.score((42.,)+(0.,)*63))
         self.assertEqual([wins(1, k) for k in (0, 1, 2)], [1., .5, 0.])
+
+    def test_map_panels_use_means_of_normalized_fields(self):
+        rows = [(group, shift, (1., 0.)+(0.,)*62 if i < 32 else (0., 8.)+(0.,)*62)
+                for group, shift in PANELS for i in range(64)]
+        cells = list(heatmap(rows))
+        self.assertEqual(len(cells), 4*BINS)
+        self.assertEqual([r["mean"] for r in cells[:2]], [.5, .5])
+        with self.assertRaises(ValueError):
+            list(heatmap(rows[:-1]))
 
     def test_abstention_and_tie_break(self):
         self.assertIsNone(locate((0.,)*64))

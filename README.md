@@ -1,8 +1,27 @@
 # BCIP · Geometry of paired surfaces
 
-**Can a compressed record tell us where a surface changed?** This repository tests Brain Change Intersection Points on synthetic 3D data. It starts from a 2024 master's thesis and builds a new, independently specified experiment. The paper is a working draft.
+**Can two surfaces reveal a recurring location of change?** Brain Change Intersection Points (BCIP) is a research question from a 2024 master's thesis. Here we test it on synthetic data with known changes. We compare unsigned intersection coordinates with measurements of both boundaries.
 
-[Changelog](CHANGELOG.md) · [Spatial hypothesis](docs/recurrence.md) · [Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Protocol](docs/protocol.md) · [All scores](results/summary.csv) · [Threshold follow-up](docs/sensitivity.md)
+[Read the paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Changelog](CHANGELOG.md) · [Hypothesis](docs/recurrence.md) · [Roadmap](ROADMAP.md)
+
+## 0.3 · Where a change occurs and what caused it
+
+![Mean maps in the synthetic recurrence experiment](results/recurrence.svg)
+
+We imposed recurring or dispersed locations, holding loss size and background errors constant within a pair. The model learned a spatial template on one surface family and was evaluated on two others. No participants or diagnostic labels were involved.
+
+| Held-out surface | Aligned hits | Hits at −1 mm | Hits at +1 mm | Flags on displacement without thinning |
+|---|---:|---:|---:|---:|
+| Folds | 128/128 | 51/128 | 35/128 | 59/64 |
+| Bowl | 128/128 | 1/128 | 1/128 | 58/64 |
+
+Each hit is a location within 3 mm in the plane, estimated from up to 64 intersection centroids. Changes in the common surface height cancel when aligned. A 1 mm residual shift breaks that simplification. Moving both boundaries together produced exactly the same outer intersection stream as thinning in all 128 comparisons. **The spatial signal survived alignment under ideal conditions. Its cause could not be inferred from outer matches alone.**
+
+[Locked protocol](docs/recurrence-protocol.md) · [How to read the evidence](docs/reading-results.md) · [Five-arm comparison](results/recurrence_summary.csv) · [Case-level results](results/recurrence.csv)
+
+## 0.1–0.2 · What survives point selection?
+
+[Pilot protocol](docs/protocol.md) · [Pilot scores](results/summary.csv) · [Threshold follow-up](docs/sensitivity.md)
 
 ![Localization results at 64 records](results/localization.svg)
 
@@ -14,7 +33,7 @@ On a new stepped surface, raising the threshold from 0.25 to 0.50 mm eliminated 
 
 ## Reproduce the evidence
 
-Use Python 3.9 or newer. The experiment depends only on the standard library. The paper uses Tectonic, a XeTeX-based LaTeX engine, and Make. Tectonic may download TeX packages on first use.
+Use Python 3.9 or newer. The experiments depend only on the standard library. The paper uses Tectonic, a XeTeX-based LaTeX engine, and Make. Tectonic may download TeX packages on first use.
 
 ~~~sh
 git clone https://github.com/wotori/bcip-geometry.git
@@ -33,11 +52,12 @@ python3 -m bcip.experiment --check
 - **make check** runs tests, recomputes evidence in memory and fails on a missing or altered file.
 - **make results** rebuilds the CSVs, SVG and LaTeX table definitions. Commit intentional changes together with their protocol revision.
 - **make paper** regenerates the evidence, then compiles [the PDF](paper/main.pdf). The build uses a fixed date for repeatability.
+- **make storage** prints the exploratory lossless comparison. See [the reference output](results/storage-reference.csv) for the zlib version.
 - **make profile** writes machine-dependent timing and memory readings to build/profile.csv. It excludes measurement and simulates one clean case. Timing is the median of 15 encode-and-decode runs after warmup. Peak Python allocations are measured separately with tracemalloc.
 
 The original run used CPython 3.9.6 on macOS arm64 and Tectonic 0.17.0. Byte identity of PDFs across TeX installations is not assumed.
 
-## Follow one observation
+## Follow one observation from the signed pilot
 
 1. [Generate two images](bcip/phantoms.py) with a known local change. Only the scorer receives [the target](results/targets.csv).
 2. [Measure the two interfaces](bcip/geometry.py) inside the same search mask at both visits. The interfaces come from each visit's signal.

@@ -1,0 +1,257 @@
+panel,x,y,mean
+Recurrent,0,0,0.0084827616
+Recurrent,0,1,0.0116057828
+Recurrent,0,2,0.0079005668
+Recurrent,0,3,0.0083658035
+Recurrent,0,4,0.0082666125
+Recurrent,0,5,0.0054872454
+Recurrent,0,6,0.0106334051
+Recurrent,0,7,0.0105086666
+Recurrent,1,0,0.0104114868
+Recurrent,1,1,0.010288493
+Recurrent,1,2,0.0328253211
+Recurrent,1,3,0.0071853333
+Recurrent,1,4,0.0107715869
+Recurrent,1,5,0.0050006875
+Recurrent,1,6,0.005005441
+Recurrent,1,7,0.0070512747
+Recurrent,2,0,0.0051782903
+Recurrent,2,1,0.0334266825
+Recurrent,2,2,0.1593620308
+Recurrent,2,3,0.026226091
+Recurrent,2,4,0.010616145
+Recurrent,2,5,0.0090136556
+Recurrent,2,6,0.0056656444
+Recurrent,2,7,0.0111982337
+Recurrent,3,0,0.0095162496
+Recurrent,3,1,0.0096469833
+Recurrent,3,2,0.0286452698
+Recurrent,3,3,0.0105112032
+Recurrent,3,4,0.0053502406
+Recurrent,3,5,0.0062326255
+Recurrent,3,6,0.007944906
+Recurrent,3,7,0.0057901732
+Recurrent,4,0,0.008482813
+Recurrent,4,1,0.0077666824
+Recurrent,4,2,0.0074374627
+Recurrent,4,3,0.0074901279
+Recurrent,4,4,0.0078634668
+Recurrent,4,5,0.0274688016
+Recurrent,4,6,0.0089606491
+Recurrent,4,7,0.0087775484
+Recurrent,5,0,0.0114305598
+Recurrent,5,1,0.010246977
+Recurrent,5,2,0.0064458563
+Recurrent,5,3,0.0115354443
+Recurrent,5,4,0.028254782
+Recurrent,5,5,0.1576369267
+Recurrent,5,6,0.030810074
+Recurrent,5,7,0.0111226574
+Recurrent,6,0,0.0071261956
+Recurrent,6,1,0.0040355921
+Recurrent,6,2,0.0063548892
+Recurrent,6,3,0.0093391426
+Recurrent,6,4,0.0102849577
+Recurrent,6,5,0.0306919645
+Recurrent,6,6,0.007790284
+Recurrent,6,7,0.0134635322
+Recurrent,7,0,0.0057778586
+Recurrent,7,1,0.0079325327
+Recurrent,7,2,0.0041428031
+Recurrent,7,3,0.0094571283
+Recurrent,7,4,0.006776509
+Recurrent,7,5,0.0079811658
+Recurrent,7,6,0.0064439318
+Recurrent,7,7,0.0065557905
+Dispersed,0,0,0.0090618918
+Dispersed,0,1,0.0137503287
+Dispersed,0,2,0.0078238124
+Dispersed,0,3,0.0106953136
+Dispersed,0,4,0.0109454973
+Dispersed,0,5,0.0083734242
+Dispersed,0,6,0.0104533977
+Dispersed,0,7,0.0105296
+Dispersed,1,0,0.0152905846
+Dispersed,1,1,0.0240260452
+Dispersed,1,2,0.0168687524
+Dispersed,1,3,0.0136419651
+Dispersed,1,4,0.0227459752
+Dispersed,1,5,0.017692217
+Dispersed,1,6,0.0157208447
+Dispersed,1,7,0.0070341885
+Dispersed,2,0,0.007168786
+Dispersed,2,1,0.025423206
+Dispersed,2,2,0.0163930272
+Dispersed,2,3,0.0171271398
+Dispersed,2,4,0.0168550229
+Dispersed,2,5,0.026493607
+Dispersed,2,6,0.0268144008
+Dispersed,2,7,0.0126944069
+Dispersed,3,0,0.009243888
+Dispersed,3,1,0.010950417
+Dispersed,3,2,0.0154788821
+Dispersed,3,3,0.0188758367
+Dispersed,3,4,0.0197020086
+Dispersed,3,5,0.0204433511
+Dispersed,3,6,0.0349071793
+Dispersed,3,7,0.0080694274
+Dispersed,4,0,0.0085861816
+Dispersed,4,1,0.0137692425
+Dispersed,4,2,0.0193638296
+Dispersed,4,3,0.0196567766
+Dispersed,4,4,0.0176185431
+Dispersed,4,5,0.0200207806
+Dispersed,4,6,0.0218875559
+Dispersed,4,7,0.0106414184
+Dispersed,5,0,0.011709842
+Dispersed,5,1,0.0167020258
+Dispersed,5,2,0.0200480542
+Dispersed,5,3,0.0320259063
+Dispersed,5,4,0.0231174478
+Dispersed,5,5,0.0271985734
+Dispersed,5,6,0.0285561293
+Dispersed,5,7,0.0113386252
+Dispersed,6,0,0.0070326589
+Dispersed,6,1,0.0068565321
+Dispersed,6,2,0.0178537999
+Dispersed,6,3,0.0254881785
+Dispersed,6,4,0.0258253651
+Dispersed,6,5,0.024827614
+Dispersed,6,6,0.0115097957
+Dispersed,6,7,0.0133049562
+Dispersed,7,0,0.0057629183
+Dispersed,7,1,0.0078374353
+Dispersed,7,2,0.0049184248
+Dispersed,7,3,0.01418055
+Dispersed,7,4,0.0098111037
+Dispersed,7,5,0.0084857972
+Dispersed,7,6,0.0064884415
+Dispersed,7,7,0.0062810717
+Recurrent +1 mm,0,0,0.0314191034
+Recurrent +1 mm,0,1,0.0300643285
+Recurrent +1 mm,0,2,0.0303740488
+Recurrent +1 mm,0,3,0.0313805694
+Recurrent +1 mm,0,4,0.0299078471
+Recurrent +1 mm,0,5,0.0295973598
+Recurrent +1 mm,0,6,0.0301250891
+Recurrent +1 mm,0,7,0.0307076805
+Recurrent +1 mm,1,0,0.0212129717
+Recurrent +1 mm,1,1,0.0220473905
+Recurrent +1 mm,1,2,0.0217634853
+Recurrent +1 mm,1,3,0.0223223873
+Recurrent +1 mm,1,4,0.0221117974
+Recurrent +1 mm,1,5,0.0219059235
+Recurrent +1 mm,1,6,0.0209905293
+Recurrent +1 mm,1,7,0.0216947506
+Recurrent +1 mm,2,0,0.0060659704
+Recurrent +1 mm,2,1,0.0068798283
+Recurrent +1 mm,2,2,0.0108502716
+Recurrent +1 mm,2,3,0.0067755092
+Recurrent +1 mm,2,4,0.0059909033
+Recurrent +1 mm,2,5,0.0061324083
+Recurrent +1 mm,2,6,0.0060207633
+Recurrent +1 mm,2,7,0.005919288
+Recurrent +1 mm,3,0,0.0003821771
+Recurrent +1 mm,3,1,0.0003308441
+Recurrent +1 mm,3,2,0.000657221
+Recurrent +1 mm,3,3,0.000409056
+Recurrent +1 mm,3,4,0.0003649152
+Recurrent +1 mm,3,5,0.0002280548
+Recurrent +1 mm,3,6,0.0002793058
+Recurrent +1 mm,3,7,0.0003781301
+Recurrent +1 mm,4,0,0.0003769556
+Recurrent +1 mm,4,1,0.0004161674
+Recurrent +1 mm,4,2,0.0001741953
+Recurrent +1 mm,4,3,0.0003840257
+Recurrent +1 mm,4,4,0.0006484344
+Recurrent +1 mm,4,5,0.0026486068
+Recurrent +1 mm,4,6,0.0007960028
+Recurrent +1 mm,4,7,0.0003742726
+Recurrent +1 mm,5,0,0.008758899
+Recurrent +1 mm,5,1,0.0086305145
+Recurrent +1 mm,5,2,0.0087543922
+Recurrent +1 mm,5,3,0.0083386931
+Recurrent +1 mm,5,4,0.0090024686
+Recurrent +1 mm,5,5,0.0129841573
+Recurrent +1 mm,5,6,0.009399319
+Recurrent +1 mm,5,7,0.0086010726
+Recurrent +1 mm,6,0,0.0248550687
+Recurrent +1 mm,6,1,0.0251176008
+Recurrent +1 mm,6,2,0.0247029485
+Recurrent +1 mm,6,3,0.0249785634
+Recurrent +1 mm,6,4,0.0249146767
+Recurrent +1 mm,6,5,0.0238011954
+Recurrent +1 mm,6,6,0.0241251397
+Recurrent +1 mm,6,7,0.0248400417
+Recurrent +1 mm,7,0,0.0306072146
+Recurrent +1 mm,7,1,0.0309166447
+Recurrent +1 mm,7,2,0.0310050827
+Recurrent +1 mm,7,3,0.0314252815
+Recurrent +1 mm,7,4,0.031419667
+Recurrent +1 mm,7,5,0.029411735
+Recurrent +1 mm,7,6,0.0314319619
+Recurrent +1 mm,7,7,0.0308690925
+Both boundaries,0,0,0.0084827616
+Both boundaries,0,1,0.0116057828
+Both boundaries,0,2,0.0079005668
+Both boundaries,0,3,0.0083658035
+Both boundaries,0,4,0.0082666125
+Both boundaries,0,5,0.0054872454
+Both boundaries,0,6,0.0106334051
+Both boundaries,0,7,0.0105086666
+Both boundaries,1,0,0.0104114868
+Both boundaries,1,1,0.010288493
+Both boundaries,1,2,0.0328253211
+Both boundaries,1,3,0.0071853333
+Both boundaries,1,4,0.0107715869
+Both boundaries,1,5,0.0050006875
+Both boundaries,1,6,0.005005441
+Both boundaries,1,7,0.0070512747
+Both boundaries,2,0,0.0051782903
+Both boundaries,2,1,0.0334266825
+Both boundaries,2,2,0.1593620308
+Both boundaries,2,3,0.026226091
+Both boundaries,2,4,0.010616145
+Both boundaries,2,5,0.0090136556
+Both boundaries,2,6,0.0056656444
+Both boundaries,2,7,0.0111982337
+Both boundaries,3,0,0.0095162496
+Both boundaries,3,1,0.0096469833
+Both boundaries,3,2,0.0286452698
+Both boundaries,3,3,0.0105112032
+Both boundaries,3,4,0.0053502406
+Both boundaries,3,5,0.0062326255
+Both boundaries,3,6,0.007944906
+Both boundaries,3,7,0.0057901732
+Both boundaries,4,0,0.008482813
+Both boundaries,4,1,0.0077666824
+Both boundaries,4,2,0.0074374627
+Both boundaries,4,3,0.0074901279
+Both boundaries,4,4,0.0078634668
+Both boundaries,4,5,0.0274688016
+Both boundaries,4,6,0.0089606491
+Both boundaries,4,7,0.0087775484
+Both boundaries,5,0,0.0114305598
+Both boundaries,5,1,0.010246977
+Both boundaries,5,2,0.0064458563
+Both boundaries,5,3,0.0115354443
+Both boundaries,5,4,0.028254782
+Both boundaries,5,5,0.1576369267
+Both boundaries,5,6,0.030810074
+Both boundaries,5,7,0.0111226574
+Both boundaries,6,0,0.0071261956
+Both boundaries,6,1,0.0040355921
+Both boundaries,6,2,0.0063548892
+Both boundaries,6,3,0.0093391426
+Both boundaries,6,4,0.0102849577
+Both boundaries,6,5,0.0306919645
+Both boundaries,6,6,0.007790284
+Both boundaries,6,7,0.0134635322
+Both boundaries,7,0,0.0057778586
+Both boundaries,7,1,0.0079325327
+Both boundaries,7,2,0.0041428031
+Both boundaries,7,3,0.0094571283
+Both boundaries,7,4,0.006776509
+Both boundaries,7,5,0.0079811658
+Both boundaries,7,6,0.0064439318
+Both boundaries,7,7,0.0065557905

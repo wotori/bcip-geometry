@@ -5,6 +5,7 @@ from math import dist
 from .codec import intersection
 from .geometry import extract
 from .phantoms import CENTRES, MASK, case
+from .recurrence_report import heatmap, svg, tex
 from .scoring import csv_text
 from .spatial import ARMS, BINS, fit, locate, locations, observe
 from .surfaces import FAMILIES, GROUPS, PAIRS, SHIFTS, surface
@@ -59,7 +60,7 @@ def predict(models, maps, scene, i, condition, shift):
 
 
 def evaluate(models):
-    rows, controls = [], []
+    rows, controls, panels = [], [], []
     for family, i in product(FAMILIES[1:], range(PAIRS)):
         scene = surface(family, i)
         before = scene.visit()
@@ -68,14 +69,18 @@ def evaluate(models):
             for condition in (*GROUPS, "error"):
                 maps, blobs = observe(before, scene.visit(condition, shift))
                 rows.extend(predict(models, maps, scene, i, condition, shift))
+                if family == "bowl":
+                    panels.append((condition, shift, maps["C64"]))
                 if shift == 0 and condition == "recurrent":
                     reference = blobs
         maps, displaced = observe(before, scene.visit("coherent"))
         rows.extend(predict(models, maps, scene, i, "coherent", 0))
+        if family == "bowl":
+            panels.append(("coherent", 0, maps["C64"]))
         controls.append(dict(family=family, pair=i,
                              same_C64=int(reference["C64"] == displaced["C64"]),
                              same_C1024=int(reference["C1024"] == displaced["C1024"])))
-    return rows, controls
+    return rows, controls, list(heatmap(panels))
 
 
 def wins(left, right):
@@ -111,9 +116,10 @@ def summarize(rows):
 
 def artifacts():
     models = train()
-    trials, controls = evaluate(models)
+    trials, controls, cells = evaluate(models)
     summary = list(summarize(trials))
     pilot = list(pilot_check())
     return {"uniqueness.csv": csv_text(pilot), "weights.csv": csv_text(list(templates(models))),
             "recurrence.csv": csv_text(trials), "recurrence_summary.csv": csv_text(summary),
-            "displacement.csv": csv_text(controls)}
+            "displacement.csv": csv_text(controls), "maps.csv": csv_text(cells),
+            "recurrence.svg": svg(cells), "recurrence.tex": tex(summary, controls, pilot, cells)}
